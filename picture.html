@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Picture and upscaling | Blade &amp; Sorcery DLSS mod guide</title><link rel="stylesheet" href="assets/site.css"></head><body>
+<header><a class="brand" href="index.html">Blade &amp; Sorcery <b>DLSS mod</b></a><label class="find"><span>Find a setting</span><input id="q" type="search" autocomplete="off"></label><div id="hits" hidden></div></header>
+<div class="wrap"><nav aria-label="Pages"><a href="index.html">Start here</a><a href="picture.html" aria-current="page">Picture and upscaling</a><a href="performance.html">Frame rate</a><a href="foveated.html">Sharp centre and eye tracking</a><a href="framegen.html">Frame generation</a><a href="dlss5.html">DLSS 5</a><a href="occlusion.html">Ambient occlusion</a><a href="shafts.html">Light shafts</a><a href="detail.html">Detail and distance</a><a href="overlay.html">Overlay, voice and keys</a><a href="benchmark.html">Benchmark</a><a href="advanced.html">Advanced and file settings</a></nav><main>
+<h1>Picture and upscaling</h1>
+<p class="lead">The upscaler draws the game at one size and builds a sharper, steadier picture from it. This page covers which upscaler to use, how far to lower its quality, and the picture settings that go with it.</p>
+
+<h2>Upscaler</h2>
+<p>On NVIDIA RTX cards the upscaler is DLSS. On a Radeon RX 9000 it is AMD's FSR 4, and on other DirectX 11 cards FSR 3.1. Keep the default. Press <b>F7</b> to step through the choices. The ones your card can't run are skipped.</p>
+<ul class="facts"><li>Default: <b>DLSS model K</b> on RTX, <b>FSR 4</b> on Radeon RX 9000, <b>FSR 3.1</b> on others</li><li>Key: <b>F7</b></li><li>File: <b>upscaler</b>, <b>preset</b></li></ul>
+<p><b>FSR 4</b> runs on cards whose driver offers it: Radeon RX 9000, and RX 7000 with a new enough driver. On an RX 7000, press F7 until the panel says FSR 4. If FSR 4 can't start or keeps breaking the picture, the mod switches to FSR 3.1.5 and tells you. It hasn't been tested on a Radeon card yet.</p>
+<p><b>K</b> is the all-round DLSS choice. <b>J</b> is lighter. <b>L</b> and <b>M</b> need more GPU time and video memory, and M also breaks 2x frame generation at 120 Hz.</p>
+<div class="scroll"><table class="settings"><thead><tr><th>Setting</th><th>What it does and when to change it</th><th>Default</th><th>Other choices</th></tr></thead><tbody>
+<tr id="s-upscaler-model"><td data-label="Setting"><strong>Upscaler model</strong></td><td data-label="What it does and when to change it">Which upscaler makes the picture. K is the all-round DLSS choice. J is lighter. L and M need more GPU time and video memory. FSR 3.1 works on any card. FSR 4 runs when your card&#x27;s driver offers it (Radeon RX 9000, and RX 7000 with a new enough driver), otherwise that choice runs FSR 3.1.5. XeSS is not saved: the next start goes back to DLSS or FSR 3.1. Native is the game without an upscaler. Key F7.</td><td data-label="Default">DLSS model K on RTX cards, FSR 4 on Radeon RX 9000, FSR 3.1 on others</td><td data-label="Other choices">J, K, L, M, FSR 3.1, FSR 4 or 3.1.5, XeSS, Native</td></tr></tbody></table></div>
+
+<h2>Upscaler quality</h2>
+<p>This is how large the game is drawn before the upscaler builds the picture. <b>DLAA</b> is full size and the sharpest. Each step after it is faster and softer. With Dynamic resolution on, this is the highest size the mod uses.</p>
+<figure>
+<svg viewBox="0 0 640 250" role="img" aria-label="Five upscaler quality steps. The game is drawn at full size for DLAA and smaller at each step to Ultra Performance. The dashed frame, the output size, stays the same.">
+<style>
+.pq-out{fill:none;stroke:var(--soft);stroke-width:2;stroke-dasharray:6 4}
+.pq-in{fill:var(--acc);fill-opacity:.35;stroke:var(--acc);stroke-width:2}
+.pq-t{fill:var(--ink);font:600 15px "Segoe UI",system-ui,sans-serif}
+.pq-s{fill:var(--soft);font:15px "Segoe UI",system-ui,sans-serif}
+.pq-arrow{fill:none;stroke:var(--soft);stroke-width:2}
+.pq-head{fill:var(--soft)}
+</style>
+<rect class="pq-out" x="8" y="24" width="112" height="84"/>
+<rect class="pq-in" x="8" y="24" width="112" height="84"/>
+<rect class="pq-out" x="136" y="24" width="112" height="84"/>
+<rect class="pq-in" x="144" y="30" width="96" height="72"/>
+<rect class="pq-out" x="264" y="24" width="112" height="84"/>
+<rect class="pq-in" x="278" y="34.5" width="84" height="63"/>
+<rect class="pq-out" x="392" y="24" width="112" height="84"/>
+<rect class="pq-in" x="412" y="39" width="72" height="54"/>
+<rect class="pq-out" x="520" y="24" width="112" height="84"/>
+<rect class="pq-in" x="548" y="45" width="56" height="42"/>
+<text class="pq-t" x="64" y="132" text-anchor="middle">DLAA</text>
+<text class="pq-t" x="192" y="132" text-anchor="middle">Quality</text>
+<text class="pq-t" x="320" y="132" text-anchor="middle">Balanced</text>
+<text class="pq-t" x="448" y="132" text-anchor="middle">Performance</text>
+<text class="pq-t" x="576" y="132" text-anchor="middle">Ultra</text>
+<text class="pq-t" x="576" y="150" text-anchor="middle">Performance</text>
+<path class="pq-arrow" d="M20 192 H612"/>
+<polygon class="pq-head" points="628,192 611,185 611,199"/>
+<text class="pq-s" x="320" y="218" text-anchor="middle">Going right, the game is drawn smaller, so each step is faster and softer.</text>
+<text class="pq-s" x="320" y="240" text-anchor="middle">The dashed frame is always your output size.</text>
+</svg>
+<figcaption>Each step to the right draws the game smaller. The dashed frame is the output size, the same for every step. Shapes are not to scale.</figcaption>
+</figure>
+<ul class="facts"><li>Default: <b>DLAA</b></li><li>Key: <b>F6</b></li><li>File: <b>quality</b>, 0 = DLAA to 4 = Ultra Performance</li></ul>
+<p><b>Start with DLAA.</b> Go down one step only if you can't hold your frame rate, because each step is softer.</p>
+<div class="scroll"><table class="settings"><thead><tr><th>Setting</th><th>What it does and when to change it</th><th>Default</th><th>Other choices</th></tr></thead><tbody>
+<tr id="s-upscaler-quality"><td data-label="Setting"><strong>Upscaler quality</strong></td><td data-label="What it does and when to change it">How large the game draws before upscaling. DLAA is full size and sharpest; each step after it is faster and softer. With dynamic resolution on, this is the highest size it uses. Go down a step if you can&#x27;t hold your frame rate. Key F6.</td><td data-label="Default">DLAA</td><td data-label="Other choices">Quality, Balanced, Performance, Ultra Performance</td></tr></tbody></table></div>
+
+<h2>Upscale Sharpening</h2>
+<p>Sharpens the finished picture. Turn it off if edges look too crisp or shimmer. It is a light cost.</p>
+<ul class="facts"><li>Default: <b>On</b> (0.75)</li><li>Key: <b>Ctrl+S</b></li><li>File: <b>sharpness</b> (0 = off, 0.75 = on)</li></ul>
+<p>FSR has its own sharpening, set by <b>fsr_sharpness</b> in the file. Texture boost can add shimmer too. It is on the <a href="detail.html">Detail and distance</a> page.</p>
+<div class="scroll"><table class="settings"><thead><tr><th>Setting</th><th>What it does and when to change it</th><th>Default</th><th>Other choices</th></tr></thead><tbody>
+<tr id="s-upscale-sharpening"><td data-label="Setting"><strong>Upscale Sharpening</strong></td><td data-label="What it does and when to change it">Sharpens the finished picture. Turn it off if edges look too crisp or shimmer. FSR has its own sharpening value in the file. Key Ctrl+S.</td><td data-label="Default">On (0.75)</td><td data-label="Other choices">Off</td></tr></tbody></table></div>
+
+<h2>Object motion</h2>
+<p>Object motion tells the upscaler how creatures, held items and thrown things move, so they don't leave trails. Without it, everything that moves smears. <b>Always keep it on.</b></p>
+<ul class="facts"><li>Default: <b>On</b></li><li>Key: <b>Ctrl+Home</b></li><li>File: <b>mv_objects</b> = 1</li></ul>
+<p>It is not in the list of costly settings on the start page. Full tick object motion (F4) is a different setting, on the <a href="framegen.html">Frame generation</a> page.</p>
+<div class="scroll"><table class="settings"><thead><tr><th>Setting</th><th>What it does and when to change it</th><th>Default</th><th>Other choices</th></tr></thead><tbody>
+<tr id="s-object-motion"><td data-label="Setting"><strong>Object motion</strong></td><td data-label="What it does and when to change it">Tells the upscaler how creatures, held items and thrown things move, so they don&#x27;t leave trails. <strong>Always keep it on.</strong> Without it, everything that moves smears. Key Ctrl+Home.</td><td data-label="Default">On</td><td data-label="Other choices">Off</td></tr></tbody></table></div>
+
+<p class="note">The defaults are a good start: DLSS model K, DLAA, Upscale Sharpening on and Object motion on. While Low VRAM mode is on, the model and quality are fixed. See the <a href="performance.html">Frame rate</a> page.</p>
+
+<footer><a class="prev" href="index.html">Start here</a><a class="next" href="performance.html">Frame rate</a></footer></main></div>
+<script src="assets/search.js"></script><script src="assets/site.js"></script></body></html>

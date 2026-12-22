@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ambient occlusion | Blade &amp; Sorcery DLSS mod guide</title><link rel="stylesheet" href="assets/site.css"></head><body>
+<header><a class="brand" href="index.html">Blade &amp; Sorcery <b>DLSS mod</b></a><label class="find"><span>Find a setting</span><input id="q" type="search" autocomplete="off"></label><div id="hits" hidden></div></header>
+<div class="wrap"><nav aria-label="Pages"><a href="index.html">Start here</a><a href="picture.html">Picture and upscaling</a><a href="performance.html">Frame rate</a><a href="foveated.html">Sharp centre and eye tracking</a><a href="framegen.html">Frame generation</a><a href="dlss5.html">DLSS 5</a><a href="occlusion.html" aria-current="page">Ambient occlusion</a><a href="shafts.html">Light shafts</a><a href="detail.html">Detail and distance</a><a href="overlay.html">Overlay, voice and keys</a><a href="benchmark.html">Benchmark</a><a href="advanced.html">Advanced and file settings</a></nav><main>
+<h1>Lighting and shadows</h1>
+<p class="lead">Ambient occlusion adds soft shadows in corners and where things touch, so the scene looks solid. This page explains the two kinds, the quality steps, and the ray-traced rows that cost the most.</p>
+
+<ul class="facts">
+<li>Starts: <b>Off</b></li>
+<li>Key: <b>O</b></li>
+<li>Cost: <b>medium</b> with Screen-space, about 1 ms per eye on an RTX 5080</li>
+<li>Cost: <b>heavy</b> with Ray-traced at High or Extra high</li>
+</ul>
+
+<p>When you turn it on, the quality starts at <b>Extra high</b>. The four rows <b>RT AO one trip</b>, <b>RT AO one frame behind</b>, <b>RT AO moving props</b> and <b>RT AO characters</b> start On. They only matter for Ray-traced and Hybrid.</p>
+
+<h2>Screen-space or ray-traced</h2>
+<p>Use the <b>Ambient occlusion</b> row to pick one of these:</p>
+<ul>
+<li><b>Screen-space</b> works on any card. It only knows what is on the screen.</li>
+<li><b>Ray-traced</b> needs a card with ray tracing, the hardware that works out where light rays hit things. It also sees what is hidden, so its shadows hold when you turn your head.</li>
+<li><b>Hybrid</b> currently looks like Ray-traced and costs more, so skip it.</li>
+</ul>
+
+<p>This is what the soft shadows add to a room:</p>
+
+<figure>
+<div class="duo">
+<div><b>Off</b><img src="assets/ao_off.webp" width="1000" height="700" alt="A stone room with a table, a barrel and crates. Without the soft shadows, the things seem to float on the floor."></div>
+<div><b>Ray-traced</b><img src="assets/ao_on.webp" width="1000" height="700" alt="The same room with soft shadows under the table, behind the barrel and between the stones."></div>
+</div>
+<figcaption>A model scene, not a picture from the game. The light is the same in both. The soft shadows sit under the table, around the barrel and crates, and in the gaps between the stones.</figcaption>
+</figure>
+<p>Ray-traced shadows work like this. Short rays leave each point and check what they hit close by.</p>
+<figure>
+<img class="wide" src="assets/ao_rays.webp" width="1200" height="672" alt="Rays leave two points on the floor. Under the table most of them hit the table and stop. In the open they all get away.">
+<figcaption>Where the shadow comes from: under the table, most rays hit something close by (orange), so that spot gets dark. On the open floor all rays get away (white dashes), so it stays bright. The mod uses rays like these for every point it shades.</figcaption>
+</figure>
+
+<h2>Quality steps</h2>
+<p><b>Ambient occlusion quality</b> decides how carefully the shadows are worked out. Each step up costs more. It starts on <b>Extra high</b>.</p>
+<ul>
+<li><b>Standard</b> is the lightest step.</li>
+<li><b>Smooth</b> is steadier as you move.</li>
+<li><b>High</b> is more accurate.</li>
+<li><b>Extra high</b> uses full strength and a reach of 400 cm. It ignores Shadow strength and Shadow reach.</li>
+</ul>
+<p>On the other steps, <b>Shadow strength</b> sets how dark the soft shadows get, and <b>Shadow reach</b> sets how far a shadow reaches from the thing that casts it. A shorter reach keeps the shadows tight in the corners.</p>
+
+<h2>Ray-traced settings: one trip and one frame behind</h2>
+<p>Both rows are On by default. Keep them On unless you see a problem.</p>
+<ul>
+<li><b>RT AO one trip</b> sends both eyes to the ray tracer together, instead of one at a time. Each eye still gets its own shadows. It is meant to save time.</li>
+<li><b>RT AO one frame behind</b> uses the shadows from the previous frame, moved to where you are looking now, instead of waiting for new ones. This saves time. The edge of a moving thing can trail by one frame. Turn it off if you notice that.</li>
+</ul>
+
+<h2>Moving props and characters</h2>
+<p><b>RT AO moving props</b>: loose items cast these shadows too. A dropped sword or a barrel then sits on the floor properly. Turn it off to save GPU time, the work your graphics card does for each frame.</p>
+<p><b>RT AO characters</b>: the bodies and hands of characters cast shadows too. It costs some processor time. Turn it off first if the frame rate drops with ray tracing on, above all on SteamVR.</p>
+<p>Three rows limit what is included. <b>RT AO moving reach</b> sets how far from you props and characters are included, 15 m by default. <b>RT AO props cap</b> sets the most props, nearest first. <b>RT AO characters cap</b> sets the most character pieces, yours first, then the nearest. A character is made of several pieces, so at 4 most enemies are left out. Raise it to 8 to include more.</p>
+
+<h2>When ray tracing costs too much</h2>
+<p>Use Screen-space on any card. Use Ray-traced if your card has ray tracing. If ray-traced shadows cost too much, change these in this order:</p>
+<ol>
+<li>Turn off <b>RT AO characters</b>.</li>
+<li>Turn off <b>RT AO moving props</b>.</li>
+<li>Lower <b>Ambient occlusion quality</b>.</li>
+</ol>
+<p><b>RT AO fovea</b> works out the shadows at half detail outside the sharp middle of the picture. The edges get softer. Try it if ray-traced shadows cost too much. <b>RT AO rays</b> sets the rays per point at Extra high, 8 by default. <b>RT AO rays (High)</b> sets them at High, 4 by default. Fewer rays are faster and can be grainier. More rays are cleaner and slower.</p>
+
+<h2>All the settings</h2>
+<p>Here is the full list for this page.</p>
+<div class="scroll"><table class="settings"><thead><tr><th>Setting</th><th>What it does and when to change it</th><th>Default</th><th>Other choices</th></tr></thead><tbody>
+<tr id="s-ambient-occlusion"><td data-label="Setting"><strong>Ambient occlusion</strong></td><td data-label="What it does and when to change it">Screen-space works on any card but only knows what&#x27;s on screen. Ray-traced also sees what&#x27;s hidden, so its shadows hold when you turn your head; it needs a ray-tracing card. Hybrid currently looks like Ray-traced and costs more, so skip it. Key O.</td><td data-label="Default">Off</td><td data-label="Other choices">Screen-space, Ray-traced, Hybrid</td></tr>
+<tr id="s-ambient-occlusion-quality"><td data-label="Setting"><strong>Ambient occlusion quality</strong></td><td data-label="What it does and when to change it">Smooth is steadier as you move. High is more accurate. Extra high uses full strength and a reach of 400 cm whatever the next two rows say. Each step costs more.</td><td data-label="Default">Extra high</td><td data-label="Other choices">Standard, Smooth, High</td></tr>
+<tr id="s-shadow-strength"><td data-label="Setting"><strong>Shadow strength</strong></td><td data-label="What it does and when to change it">How dark the soft shadows get.</td><td data-label="Default">1.0</td><td data-label="Other choices">0.6, 0.8</td></tr>
+<tr id="s-shadow-reach"><td data-label="Setting"><strong>Shadow reach</strong></td><td data-label="What it does and when to change it">How far a shadow reaches from the thing that casts it. Shorter keeps it tight in the corners.</td><td data-label="Default">400 cm</td><td data-label="Other choices">100 cm, 150 cm, 250 cm</td></tr>
+<tr id="s-rt-ao-one-trip"><td data-label="Setting"><strong>RT AO one trip</strong></td><td data-label="What it does and when to change it">Sends both eyes to the ray tracer together instead of one at a time, which is meant to save time. Each eye still gets its own shadows. Keep it on.</td><td data-label="Default">On</td><td data-label="Other choices">Off</td></tr>
+<tr id="s-rt-ao-one-frame-behind"><td data-label="Setting"><strong>RT AO one frame behind</strong></td><td data-label="What it does and when to change it">Uses the previous frame&#x27;s shadows, moved to where you&#x27;re looking now, instead of waiting for new ones. This saves time. The edge of a moving thing can trail by one frame. Turn it off if you notice that.</td><td data-label="Default">On</td><td data-label="Other choices">Off</td></tr>
+<tr id="s-rt-ao-moving-props"><td data-label="Setting"><strong>RT AO moving props</strong></td><td data-label="What it does and when to change it">Loose items cast these shadows too, so a dropped sword or barrel sits on the floor properly. Turn it off to save GPU time.</td><td data-label="Default">On</td><td data-label="Other choices">Off</td></tr>
+<tr id="s-rt-ao-characters"><td data-label="Setting"><strong>RT AO characters</strong></td><td data-label="What it does and when to change it">Characters&#x27; bodies and hands cast them too. Turn this off first if the frame rate drops with ray tracing on, above all on SteamVR.</td><td data-label="Default">On</td><td data-label="Other choices">Off</td></tr>
+<tr id="s-rt-ao-moving-reach"><td data-label="Setting"><strong>RT AO moving reach</strong></td><td data-label="What it does and when to change it">How far from you those props and characters are included.</td><td data-label="Default">15 m</td><td data-label="Other choices">10 m, 25 m</td></tr>
+<tr id="s-rt-ao-props-cap"><td data-label="Setting"><strong>RT AO props cap</strong></td><td data-label="What it does and when to change it">The most props included, nearest first.</td><td data-label="Default">64</td><td data-label="Other choices">32, 128</td></tr>
+<tr id="s-rt-ao-characters-cap"><td data-label="Setting"><strong>RT AO characters cap</strong></td><td data-label="What it does and when to change it">The most character pieces included, yours first, then the nearest. A character is made of several pieces, so at 4 most enemies are left out. Raise it to 8 to include more.</td><td data-label="Default">4</td><td data-label="Other choices">2, 8</td></tr>
+<tr id="s-rt-ao-fovea"><td data-label="Setting"><strong>RT AO fovea</strong></td><td data-label="What it does and when to change it">Works out the shadows at half detail outside the sharp middle. The edges get softer. One test at Extra high saved between 1.5 and 2 ms a frame, so try it if ray-traced shadows cost too much.</td><td data-label="Default">Off</td><td data-label="Other choices">On</td></tr>
+<tr id="s-rt-ao-rays"><td data-label="Setting"><strong>RT AO rays</strong></td><td data-label="What it does and when to change it">Rays per point at Extra high. Fewer is faster and can be grainier.</td><td data-label="Default">8</td><td data-label="Other choices">4, 6</td></tr>
+<tr id="s-rt-ao-rays-high"><td data-label="Setting"><strong>RT AO rays (High)</strong></td><td data-label="What it does and when to change it">Rays per point at High. More is cleaner and slower.</td><td data-label="Default">4</td><td data-label="Other choices">6, 8</td></tr></tbody></table></div>
+
+<footer><a class="prev" href="dlss5.html">DLSS 5</a><a class="next" href="shafts.html">Light shafts</a></footer></main></div>
+<script src="assets/search.js"></script><script src="assets/site.js"></script></body></html>

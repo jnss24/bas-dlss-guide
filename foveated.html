@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sharp centre and eye tracking | Blade &amp; Sorcery DLSS mod guide</title><link rel="stylesheet" href="assets/site.css"></head><body>
+<header><a class="brand" href="index.html">Blade &amp; Sorcery <b>DLSS mod</b></a><label class="find"><span>Find a setting</span><input id="q" type="search" autocomplete="off"></label><div id="hits" hidden></div></header>
+<div class="wrap"><nav aria-label="Pages"><a href="index.html">Start here</a><a href="picture.html">Picture and upscaling</a><a href="performance.html">Frame rate</a><a href="foveated.html" aria-current="page">Sharp centre and eye tracking</a><a href="framegen.html">Frame generation</a><a href="dlss5.html">DLSS 5</a><a href="occlusion.html">Ambient occlusion</a><a href="shafts.html">Light shafts</a><a href="detail.html">Detail and distance</a><a href="overlay.html">Overlay, voice and keys</a><a href="benchmark.html">Benchmark</a><a href="advanced.html">Advanced and file settings</a></nav><main>
+<h1>Sharp centre and eye tracking</h1>
+<p class="lead">Full quality where you look, and less work at the edges. Foveated upscaling keeps the middle of each eye sharp. Eye tracking moves that sharp middle to where your eyes look, on a headset that can track them.</p>
+
+<h2>Foveated upscaling</h2>
+<p>Your eyes, and the lenses in the headset, are sharpest in the middle of the view. Foveated upscaling uses that. The middle of each eye gets the full upscaler. The edges get a cheaper method, which saves GPU time.</p>
+
+<figure>
+<svg viewBox="0 0 640 300" role="img" aria-label="Schematic of one eye's view. A rounded sharp window in the middle uses the full upscaler. The area outside it is softer and uses a cheaper method. A dashed line marks the soft edge where the two blend.">
+<defs>
+<g id="foveated-scene" style="fill:none;stroke:var(--soft)" stroke-width="4" stroke-linecap="round">
+<path d="M60 40V250M100 40V250M140 40V250M180 40V250M220 40V250M260 40V250M300 40V250M340 40V250M380 40V250M420 40V250M460 40V250M500 40V250M540 40V250M580 40V250"/>
+<path d="M50 110H590M50 170H590" stroke-width="6"/>
+<circle cx="150" cy="75" r="18" style="fill:var(--soft);stroke:none"/>
+<circle cx="265" cy="205" r="16" style="fill:var(--soft);stroke:none"/>
+<circle cx="385" cy="80" r="20" style="fill:var(--soft);stroke:none"/>
+<circle cx="470" cy="215" r="15" style="fill:var(--soft);stroke:none"/>
+<circle cx="540" cy="75" r="17" style="fill:var(--soft);stroke:none"/>
+</g>
+<filter id="foveated-blur" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="3"/></filter>
+<clipPath id="foveated-clip"><rect x="190" y="60" width="260" height="160" rx="48"/></clipPath>
+</defs>
+<rect x="40" y="20" width="560" height="250" rx="24" style="fill:var(--panel);stroke:var(--line)" stroke-width="2"/>
+<g filter="url(#foveated-blur)"><use href="#foveated-scene"/></g>
+<g clip-path="url(#foveated-clip)"><use href="#foveated-scene"/></g>
+<rect x="190" y="60" width="260" height="160" rx="48" style="fill:none;stroke:var(--acc)" stroke-width="3"/>
+<rect x="176" y="46" width="288" height="188" rx="60" style="fill:none;stroke:var(--acc)" stroke-width="2" stroke-dasharray="7 6" opacity=".7"/>
+<rect x="230" y="70" width="180" height="32" rx="6" style="fill:var(--panel);stroke:var(--line)" stroke-width="1"/>
+<text x="320" y="92" text-anchor="middle" font-size="16" style="fill:var(--ink)">Sharp middle</text>
+<rect x="60" y="240" width="236" height="26" rx="6" style="fill:var(--panel);stroke:var(--line)" stroke-width="1"/>
+<text x="178" y="258" text-anchor="middle" font-size="16" style="fill:var(--ink)">Edges: cheaper method</text>
+</svg>
+<figcaption>A schematic of one eye. The sharp middle uses the full upscaler, and the edges use a cheaper method. The dashed line is the soft edge, where the two blend. Window size sets how large the middle is.</figcaption>
+</figure>
+
+<p>Turn the feature off and the full upscaler works over the whole eye. The edges are sharper, but the GPU has more work to do.</p>
+
+<h3>What to set</h3>
+<p>Start with the defaults: Foveated upscaling On, Window size 50 %, and Edge smoothing Steady. Change these only when you need to.</p>
+<ul>
+<li><strong>Window size</strong> sets how large the sharp middle is. Raise it if the edges look soft when you glance sideways. At 100 % the whole eye is sharp.</li>
+<li><strong>Edge smoothing</strong> smooths the area outside the middle. Steady is calm and slightly soft. Off is crisper, but it shimmers.</li>
+<li><strong>Follow the game</strong> moves the sharp middle to where the game's own foveated rendering puts its centre, when that is on.</li>
+</ul>
+
+<p>Blade &amp; Sorcery also has its own Foveated Rendering option, on NVIDIA cards. It shades the edges with less detail. With it on, the row Game foveation on leaves and cut-outs decides how clean leaves, grass and flags look at the edges. Full rate keeps them clean. Coarse is the game's way: faster, but it can show blocks.</p>
+
+<div class="note"><strong>Not tested yet:</strong> the mod should keep working with the game's own option on. The two together have not been tried in the headset yet.</div>
+
+<h3>What it costs</h3>
+<p>Foveated upscaling saves GPU time. For normal play, leave it on. Turn it off to compare the edges, or to get the sharpest edges when your card has time to spare.</p>
+
+<div class="scroll"><table class="settings"><thead><tr><th>Setting</th><th>What it does and when to change it</th><th>Default</th><th>Other choices</th></tr></thead><tbody>
+<tr id="s-foveated-upscaling"><td data-label="Setting"><strong>Foveated upscaling</strong></td><td data-label="What it does and when to change it">The main switch. Off uses the full upscaler over the whole eye: sharper edges, more GPU time. DLSS 5 needs it on.</td><td data-label="Default">On</td><td data-label="Other choices">Off</td></tr>
+<tr id="s-window-size"><td data-label="Setting"><strong>Window size</strong></td><td data-label="What it does and when to change it">How large the sharp middle is. Raise it if you notice soft edges when you glance sideways. 100 % covers the whole eye.</td><td data-label="Default">50 %</td><td data-label="Other choices">60 %, 70 %, 80 %, 90 %, 100 %</td></tr>
+<tr id="s-follow-the-game"><td data-label="Setting"><strong>Follow the game</strong></td><td data-label="What it does and when to change it">Puts the sharp middle where the game&#x27;s own foveated rendering puts its centre, when that is on.</td><td data-label="Default">On</td><td data-label="Other choices">Off</td></tr>
+<tr id="s-edge-smoothing"><td data-label="Setting"><strong>Edge smoothing</strong></td><td data-label="What it does and when to change it">Smooths the area outside the middle. Steady is calm and slightly soft. Off is crisper but shimmers.</td><td data-label="Default">Steady</td><td data-label="Other choices">Off</td></tr>
+<tr id="s-game-s-foveated-rendering"><td data-label="Setting"><strong>Game&#x27;s foveated rendering</strong></td><td data-label="What it does and when to change it">Blade &amp; Sorcery&#x27;s own feature (NVIDIA cards): it shades the edges with less detail. Game&#x27;s setting follows the game&#x27;s menu. Off and Fixed set it from here.</td><td data-label="Default">Game&#x27;s setting</td><td data-label="Other choices">Off, Fixed</td></tr>
+<tr id="s-game-foveation-on-leaves-and-cut-outs"><td data-label="Setting"><strong>Game foveation on leaves and cut-outs</strong></td><td data-label="What it does and when to change it">Full rate keeps leaves, grass and flags clean. Coarse is the game&#x27;s way: faster, but it can show blocks.</td><td data-label="Default">Full rate</td><td data-label="Other choices">Coarse (game&#x27;s)</td></tr>
+<tr id="s-soft-edge-width"><td data-label="Setting"><strong>Soft edge width</strong></td><td data-label="What it does and when to change it">How gradually the sharp middle blends into the edges. Wider hides the border better.</td><td data-label="Default">Medium (0.3)</td><td data-label="Other choices">0.04 to 0.6</td></tr>
+<tr id="s-centre-shape"><td data-label="Setting"><strong>Centre shape</strong></td><td data-label="What it does and when to change it">Rounded rectangle keeps more of the picture sharp than Oval, for a little more work. Key Ctrl+Numpad4.</td><td data-label="Default">Rounded rectangle</td><td data-label="Other choices">Oval</td></tr>
+<tr id="s-edge-smoothing-size"><td data-label="Setting"><strong>Edge smoothing size</strong></td><td data-label="What it does and when to change it">The size the edges are smoothed at. Full is a little crisper and costs a little more. Key Ctrl+Numpad5.</td><td data-label="Default">Fast (0.75)</td><td data-label="Other choices">Medium (0.875), Full (1.0)</td></tr>
+<tr id="s-game-foveation-full-rate-centre"><td data-label="Setting"><strong>Game foveation full-rate centre</strong></td><td data-label="What it does and when to change it">Makes the game shade the whole sharp middle in full detail. Game&#x27;s uses its own smaller area, so corners of the middle can look blocky.</td><td data-label="Default">Covers the sharp middle</td><td data-label="Other choices">Game&#x27;s</td></tr>
+<tr id="s-mid-strip-width"><td data-label="Setting"><strong>Mid strip width</strong></td><td data-label="What it does and when to change it">An extra ring of full detail around the sharp middle. Wider hides the change better and saves less.</td><td data-label="Default">10 %</td><td data-label="Other choices">0 %, 5 %, 15 %, 20 %, 30 %</td></tr>
+<tr id="s-game-foveation-edge-rate"><td data-label="Setting"><strong>Game foveation edge rate</strong></td><td data-label="What it does and when to change it">How coarse the far edges are. 2x2 has small blocks. 4x4 saves a little more and shows larger ones.</td><td data-label="Default">2x2</td><td data-label="Other choices">4x4 (game&#x27;s)</td></tr>
+<tr id="s-game-foveation-on-transparents"><td data-label="Setting"><strong>Game foveation on transparents</strong></td><td data-label="What it does and when to change it">Full rate keeps particles, water and effects clean at the edges. Coarse saves a little.</td><td data-label="Default">Full rate</td><td data-label="Other choices">Coarse (game&#x27;s)</td></tr></tbody></table></div>
+
+<h2>Eye tracking</h2>
+<p>Eye tracking is for headsets that can read where your eyes look, such as Quest Pro, Varjo or Vive Pro Eye. The sharp middle then follows your eyes, instead of staying at the centre of the lens. Eye tracking needs Foveated upscaling on.</p>
+
+<div class="note"><strong>Not tried yet:</strong> eye tracking has not been tried on such a headset yet. On any other headset, leave this page alone.</div>
+
+<figure>
+<svg viewBox="0 0 640 240" role="img" aria-label="Schematic: a gaze dot moves across a grid, and a sharp window follows it a moment later.">
+<style>
+.eyetrack-dot{animation:eyetrack-look 9s ease-in-out infinite}
+.eyetrack-win{animation:eyetrack-look 9s ease-in-out .6s infinite}
+@keyframes eyetrack-look{0%,100%{transform:translate(0,0)}22%,40%{transform:translate(150px,-30px)}60%,78%{transform:translate(-170px,30px)}}
+</style>
+<rect x="40" y="20" width="560" height="200" rx="24" style="fill:var(--panel);stroke:var(--line)" stroke-width="2"/>
+<path d="M80 40V220M120 40V220M160 40V220M200 40V220M240 40V220M280 40V220M320 40V220M360 40V220M400 40V220M440 40V220M480 40V220M520 40V220M560 40V220M60 60H580M60 100H580M60 140H580M60 180H580" style="fill:none;stroke:var(--line)" stroke-width="1.5"/>
+<rect class="eyetrack-win" x="210" y="55" width="220" height="130" rx="40" style="fill:var(--note);fill-opacity:.9;stroke:var(--acc)" stroke-width="3"/>
+<circle class="eyetrack-dot" cx="320" cy="120" r="9" style="fill:var(--acc)"/>
+</svg>
+<figcaption>A schematic, not a recording. The dot stands for your eyes. The sharp window follows it a moment later. The settings below change how it moves.</figcaption>
+</figure>
+
+<h3>Setting it up</h3>
+<ol>
+<li>Turn on <strong>Eye tracking</strong>.</li>
+<li>Turn on the <strong>Gaze marker</strong> once. It shows where the mod thinks you are looking. Check that it lines up, then turn it off.</li>
+<li>Change <strong>Gaze direction</strong> only if the marker moves the wrong way.</li>
+</ol>
+<p>If the sharp middle jitters, raise the Dead zone. If the movement looks jumpy, raise Smoothing. It gets calmer, but it follows a little later.</p>
+
+<h3>What it costs</h3>
+<p>Eye tracking is not one of the things that cost the most.</p>
+
+<div class="scroll"><table class="settings"><thead><tr><th>Setting</th><th>What it does and when to change it</th><th>Default</th><th>Other choices</th></tr></thead><tbody>
+<tr id="s-eye-tracking"><td data-label="Setting"><strong>Eye tracking</strong></td><td data-label="What it does and when to change it">The main switch.</td><td data-label="Default">Off</td><td data-label="Other choices">On</td></tr>
+<tr id="s-gaze-marker"><td data-label="Setting"><strong>Gaze marker</strong></td><td data-label="What it does and when to change it">Shows where the mod thinks you&#x27;re looking. Use it once to check that it lines up, then turn it off.</td><td data-label="Default">Off</td><td data-label="Other choices">Square and outline, Outline</td></tr>
+<tr id="s-gaze-direction"><td data-label="Setting"><strong>Gaze direction</strong></td><td data-label="What it does and when to change it">Change it only if the marker moves the wrong way.</td><td data-label="Default">+Z</td><td data-label="Other choices">-Z, +Z y flipped, -Z y flipped</td></tr>
+<tr id="s-dead-zone"><td data-label="Setting"><strong>Dead zone</strong></td><td data-label="What it does and when to change it">Ignores tiny eye movements. Raise it if the sharp area jitters.</td><td data-label="Default">0.03</td><td data-label="Other choices">0, 0.02, 0.06, 0.1</td></tr>
+<tr id="s-smoothing"><td data-label="Setting"><strong>Smoothing</strong></td><td data-label="What it does and when to change it">Smooths the movement. More is calmer but follows later.</td><td data-label="Default">0 ms</td><td data-label="Other choices">10 ms, 20 ms, 40 ms, 80 ms</td></tr>
+<tr id="s-hold-after-a-blink"><td data-label="Setting"><strong>Hold after a blink</strong></td><td data-label="What it does and when to change it">How long the sharp area stays where it was when your eyes are lost.</td><td data-label="Default">600 ms</td><td data-label="Other choices">0 ms, 250 ms, 1000 ms</td></tr>
+<tr id="s-return-to-the-centre"><td data-label="Setting"><strong>Return to the centre</strong></td><td data-label="What it does and when to change it">How long it then takes to move back to the middle.</td><td data-label="Default">400 ms</td><td data-label="Other choices">0 ms, 200 ms, 800 ms, 2000 ms</td></tr>
+<tr id="s-glide-step"><td data-label="Setting"><strong>Glide step</strong></td><td data-label="What it does and when to change it">A bigger eye jump than this restarts the picture there, with a brief soft moment.</td><td data-label="Default">64 pixels</td><td data-label="Other choices">restart on every move, 16 pixels, 32 pixels, 128 pixels, 256 pixels</td></tr>
+<tr id="s-game-s-sharp-area-follows"><td data-label="Setting"><strong>Game&#x27;s sharp area follows</strong></td><td data-label="What it does and when to change it">The game&#x27;s own foveated rendering follows your eyes too.</td><td data-label="Default">On</td><td data-label="Other choices">Off</td></tr>
+<tr id="s-dlss-5-follows-the-gaze"><td data-label="Setting"><strong>DLSS 5 follows the gaze</strong></td><td data-label="What it does and when to change it">How DLSS 5&#x27;s grid follows your eyes. The default stays steady. Stays at the lens centre doesn&#x27;t follow at all.</td><td data-label="Default">Keeps its history</td><td data-label="Other choices">Restarts on each move, Test: without the grid&#x27;s move, Stays at the lens centre</td></tr>
+<tr id="s-gaze-source"><td data-label="Setting"><strong>Gaze source</strong></td><td data-label="What it does and when to change it">Where the eye data comes from. Automatic takes the first one that answers.</td><td data-label="Default">Automatic</td><td data-label="Other choices">Game (SteamVR), OVRPlugin (Oculus), Unity XR device</td></tr></tbody></table></div>
+
+<footer><a class="prev" href="performance.html">Frame rate</a><a class="next" href="framegen.html">Frame generation</a></footer></main></div>
+<script src="assets/search.js"></script><script src="assets/site.js"></script></body></html>

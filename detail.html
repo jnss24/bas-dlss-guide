@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Detail and distance | Blade &amp; Sorcery DLSS mod guide</title><link rel="stylesheet" href="assets/site.css"></head><body>
+<header><a class="brand" href="index.html">Blade &amp; Sorcery <b>DLSS mod</b></a><label class="find"><span>Find a setting</span><input id="q" type="search" autocomplete="off"></label><div id="hits" hidden></div></header>
+<div class="wrap"><nav aria-label="Pages"><a href="index.html">Start here</a><a href="picture.html">Picture and upscaling</a><a href="performance.html">Frame rate</a><a href="foveated.html">Sharp centre and eye tracking</a><a href="framegen.html">Frame generation</a><a href="dlss5.html">DLSS 5</a><a href="occlusion.html">Ambient occlusion</a><a href="shafts.html">Light shafts</a><a href="detail.html" aria-current="page">Detail and distance</a><a href="overlay.html">Overlay, voice and keys</a><a href="benchmark.html">Benchmark</a><a href="advanced.html">Advanced and file settings</a></nav><main>
+<h1>Detail and distance</h1>
+<p class="lead">These settings make textures sharper and draw more of the world far away. Most of them use more video memory, the memory on your graphics card. Off always means the game's own setting.</p>
+
+<ul class="facts">
+<li>Starts: <b>Far detail on High</b>, the other rows <b>Off</b></li>
+<li>Cost: <b>light</b> for Sharp angled textures and Far detail on High</li>
+<li>Cost: <b>video memory</b> for Texture pool and Full-resolution textures</li>
+</ul>
+
+<h2>Sharp textures at an angle</h2>
+<p><b>Sharp angled textures</b> keeps floors, roads and walls sharp when you see them at a low angle. It is very cheap, so it is worth trying. The Right arrow key turns it on and off.</p>
+<p><b>Texture boost</b> switches to the sharper version of a texture a little earlier, so textures at medium distance look crisper. It may add shimmer, a flicker in fine detail as you move. Its strength is set in the file, 1.5 by default. The Left arrow key turns it on and off.</p>
+<p><b>DLSS mip bias</b> picks textures for the size of the finished picture, not the smaller size they are drawn at before upscaling. 1 is the usual amount and changes nothing at DLAA, the quality that does not scale the picture. 2 is sharper and can shimmer.</p>
+
+<h2>Texture pool and full-resolution textures</h2>
+<p><b>Texture pool</b> gives textures more video memory, so fewer of them turn blurry in big areas. It works best with 10 GB or more. <b>Texture pool size</b> sets how much memory the pool gets: 4 GB by default, or 2, 3 or 6 GB. The Down arrow key turns the pool on and off.</p>
+<p><b>Full-resolution textures</b> always uses the largest textures, whatever the game's preset says. It needs a lot of video memory. If memory runs short, the mod puts the game's setting back until the next level. The End key turns it on and off.</p>
+<p class="note">If your card has 8 GB or less, turn on <b>Low VRAM mode</b>. It is covered on the <a href="performance.html">Frame rate</a> page.</p>
+
+<h2>Distance</h2>
+<p><b>Far detail</b> draws distant things farther out and keeps trees detailed for longer. It starts on High. Lower it first if forests or wide views run badly. The Scroll Lock key steps through Off, High, Very high and Max.</p>
+<p><b>Object detail distance</b> keeps buildings and rocks in their detailed shape farther away, so you see less popping. Popping is when a model suddenly switches to a simpler or more detailed shape. The Up arrow key turns it on and off.</p>
+
+<h2>Sun shadows</h2>
+<p><b>Sun shadow detail</b> gives sharper sun shadows that reach farther. It costs a little GPU time, the work your graphics card does for each frame, and some memory. The Q key turns it on and off.</p>
+
+<h2>All the settings</h2>
+<p>Here is the full list for this page.</p>
+<div class="scroll"><table class="settings"><thead><tr><th>Setting</th><th>What it does and when to change it</th><th>Default</th><th>Other choices</th></tr></thead><tbody>
+<tr id="s-texture-pool"><td data-label="Setting"><strong>Texture pool</strong></td><td data-label="What it does and when to change it">Gives textures more video memory, so fewer turn blurry in big areas. Best with 10 GB or more. Down arrow key.</td><td data-label="Default">Off</td><td data-label="Other choices">On</td></tr>
+<tr id="s-far-detail"><td data-label="Setting"><strong>Far detail</strong></td><td data-label="What it does and when to change it">Draws distant things farther out and keeps trees detailed for longer. Lower it first if forests or wide views run badly. Key Scroll Lock.</td><td data-label="Default">High</td><td data-label="Other choices">Off, Very high, Max</td></tr>
+<tr id="s-sun-shadow-detail"><td data-label="Setting"><strong>Sun shadow detail</strong></td><td data-label="What it does and when to change it">Sharper sun shadows that reach farther. Costs a little GPU time and memory. Key Q.</td><td data-label="Default">Off</td><td data-label="Other choices">On</td></tr>
+<tr id="s-object-detail-distance"><td data-label="Setting"><strong>Object detail distance</strong></td><td data-label="What it does and when to change it">Buildings and rocks keep their detailed shape farther away, so you see less popping. Up arrow key.</td><td data-label="Default">Off</td><td data-label="Other choices">On</td></tr>
+<tr id="s-full-resolution-textures"><td data-label="Setting"><strong>Full-resolution textures</strong></td><td data-label="What it does and when to change it">Always uses the largest textures, whatever the game&#x27;s preset says. Needs a lot of video memory. If memory runs short, the mod puts the game&#x27;s setting back until the next level. Key End.</td><td data-label="Default">Off</td><td data-label="Other choices">On</td></tr>
+<tr id="s-texture-pool-size"><td data-label="Setting"><strong>Texture pool size</strong></td><td data-label="What it does and when to change it">How much memory the pool gets. Needs Texture pool on.</td><td data-label="Default">4 GB</td><td data-label="Other choices">2 GB, 3 GB, 6 GB</td></tr>
+<tr id="s-sharp-angled-textures"><td data-label="Setting"><strong>Sharp angled textures</strong></td><td data-label="What it does and when to change it">Keeps floors, roads and walls sharp when seen at a low angle. Very cheap, worth trying. Right arrow key.</td><td data-label="Default">Off</td><td data-label="Other choices">On</td></tr>
+<tr id="s-texture-boost"><td data-label="Setting"><strong>Texture boost</strong></td><td data-label="What it does and when to change it">Switches to the sharper version of a texture a little earlier. May add shimmer. Left arrow key.</td><td data-label="Default">Off</td><td data-label="Other choices">On</td></tr>
+<tr id="s-dlss-mip-bias"><td data-label="Setting"><strong>DLSS mip bias</strong></td><td data-label="What it does and when to change it">Picks textures for the finished picture&#x27;s size instead of the smaller drawn size. 1 is the usual amount and changes nothing at DLAA. 2 is sharper and can shimmer.</td><td data-label="Default">Off</td><td data-label="Other choices">1: render / output, 2: one less</td></tr></tbody></table></div>
+
+<footer><a class="prev" href="shafts.html">Light shafts</a><a class="next" href="overlay.html">Overlay, voice and keys</a></footer></main></div>
+<script src="assets/search.js"></script><script src="assets/site.js"></script></body></html>

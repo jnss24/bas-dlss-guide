@@ -1,0 +1,147 @@
+<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><meta charset="utf-8"><title>Blade &amp; Sorcery DLSS mod benchmark</title><style>
+html,body{margin:0;background:#111;color:#ddd;font:14px system-ui,sans-serif}
+.wrap{padding:12px 16px;display:flex;flex-direction:column;gap:12px}
+h1{font-size:18px;margin:0}h2{font-size:16px;margin:8px 0 0}
+p{margin:0;color:#aaa;max-width:120ch}a{color:#f5b335}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:4px 10px;border-bottom:1px solid #2a2a2a;text-align:right;white-space:nowrap}
+th{color:#bbb;font-weight:600;position:sticky;top:0;background:#161616}
+td:first-child,th:first-child,td:nth-child(2),th:nth-child(2){text-align:left}
+tr.nat td{color:#9fd3ff}tr.sel td{background:#2b2410}tr:hover td{background:#1d1d1d}
+.up{color:#ff8a7a}.dn{color:#8be38b}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+select,button{background:#2a2a2a;color:#eee;border:1px solid #444;border-radius:4px;padding:5px 10px;font:inherit}
+button{cursor:pointer}button.on{background:#f5b335;color:#111;border-color:#f5b335}
+.wipe{position:relative;overflow:hidden;border:1px solid #333;cursor:ew-resize;background:#000}
+.wipe .layer{position:absolute;inset:0;background-repeat:no-repeat}
+.wipe .line{position:absolute;top:0;bottom:0;width:3px;margin-left:-1px;background:#f5b335;pointer-events:none}
+.wipe .tag{position:absolute;top:8px;padding:3px 8px;background:rgba(0,0,0,.7);border-radius:4px;font-weight:600;pointer-events:none}
+#sum{color:#ccc}#none{padding:40px;color:#aaa}
+</style></head><body><div class="wrap">
+<p><a href="../benchmark.html">Back to the guide</a></p>
+<h1>Blade &amp; Sorcery DLSS mod: benchmark in Home</h1>
+<p>Trees, ferns and grass in the wind, 2352 x 2528 per eye (a Quest 3 at render scale 1.25), RTX 5080, DirectX 11. 22 December 2026.</p>
+<p><b>What was on.</b> Foveated upscaling (DLSS runs in the middle of each eye, the edges use a cheaper filter). Object motion vectors, which DLSS needs. <b>Off:</b> sharpening, dynamic resolution, ambient occlusion, light shafts, DLSS 5, frame generation, the detail settings, the game's own foveated rendering and the overlay.</p>
+<p><b>NATIVE-no_MSAA</b>: the game's own picture with MSAA off and no upscaler. <b>Every "vs no MSAA" column compares with this row</b>, because DLSS also runs with MSAA off. <b>NATIVE-8x_MSAA</b>: the same with the game's 8x MSAA. <b>FSR 1 Ultra Quality</b>: the game's own option (with the 8x MSAA), 77 % of that size. In VR the game gives the headset the smaller picture and the headset enlarges it; it is enlarged the same way here. <b>DLSS</b>: Performance renders 50 %, Quality 67 %, DLAA 100 %, all to the same size as NATIVE.</p>
+<p><b>The models.</b> J and K are DLSS 4. L and M are DLSS 4.5, newer and more expensive. "auto" picked K on this card, so the auto and K rows are the same test done twice.</p>
+<p><b>Shimmer</b> is how much the picture changes from one frame to the next: crawling and sparkling on leaves and thin edges. Lower is calmer. It is measured over 16 frames in a row at 90 Hz, in the middle of the view, with a tiny head movement that is the same in every row. Part of it is leaves really moving, so no row can reach 0.</p>
+<p><b>How exact it is.</b> Measured without a headset, with the game drawing as fast as it can. Inside this run, the same test done twice (auto and K, NATIVE-8x_MSAA and its -end row) differs by less than 1 % in GPU time and up to 17 % in shimmer. An earlier run of the same list differed by up to 11 % in GPU time and 37 % in shimmer on single rows, so small differences between DLSS models mean nothing. The game freed memory during the run; the memory column is corrected for that. Click a row to compare it with NATIVE-no_MSAA.</p>
+<div style="overflow-x:auto;max-width:100%"><table id="t"><thead><tr><th>#</th><th>Setting</th><th>Render per eye</th><th>GPU ms</th><th>vs no MSAA</th><th>GPU p90</th>
+<th>VRAM MB</th><th>vs no MSAA</th>
+<th>Shimmer</th><th>vs no MSAA</th></tr></thead><tbody></tbody></table></div>
+<h2>Compare</h2>
+<div class="bar">Left of the line: <select id="sl"></select> Right of the line: <select id="sr"></select>
+<button id="sw" title="X">Swap</button>
+<button data-m="f">Footage</button><button data-m="h" class="on">Shimmer map</button><button data-m="s">Screenshot</button><button id="au" class="on" title="A: switch between the shimmer map and the footage after every sweep of the line">Auto</button>
+<button id="pp">Pause</button><button data-s="1" class="on">Real speed</button><button data-s="0.5">1/2</button>
+<button data-s="0.25">1/4</button><button data-s="0.1">1/10</button><button id="zm">Zoom 2x</button><span id="fr"></span></div>
+<div id="sum"></div>
+<div class="wipe" id="wp"><div class="layer" id="lr"></div><div class="layer" id="ll"></div><div class="line" id="ln"></div>
+<div class="tag" id="tl" style="left:8px"></div><div class="tag" id="tr" style="right:8px"></div></div>
+<div id="none" style="display:none">No footage for this pair (the burst did not run, or it was turned off).</div>
+<p>The line sweeps by itself; move the mouse (or a finger) over the picture to hold it there. Space: pause &middot; Left/Right: one frame
+&middot; Z: zoom 2x &middot; X: swap sides &middot; 1/2/3: footage / shimmer map / screenshot &middot; A: auto (shimmer map and footage take turns after every sweep). Shimmer map: bright = the pixel
+changes from frame to frame while the view is still (flicker, crawling edges). Footage and maps are lined up with the NATIVE burst; screenshots are shown as taken.</p>
+</div><script>
+var W=768,H=768,MM=1,B=1;
+var P=[
+{l:'NATIVE-8x_MSAA',kd:'native',nat:1,pct:100.0,rw:2352,rh:2528,ow:2352,oh:2528,g:2.460,g9:2.958,v:6809,b:1,n:16,dx:0,dy:0,bf:90,fl:2.704,f95:8.763,sh:'img/01_NATIVE_L.webp',fr:'img/01_NATIVE_frames.webp',ht:'img/01_NATIVE_shimmer.webp'},
+{l:'NATIVE-no_MSAA',kd:'native',nat:1,pct:100.0,rw:2352,rh:2528,ow:2352,oh:2528,g:1.679,g9:2.185,v:5672,b:1,n:16,dx:0,dy:0,bf:90,fl:4.087,f95:16.179,sh:'img/02_NATIVE-no_MSAA_L.webp',fr:'img/02_NATIVE-no_MSAA_frames.webp',ht:'img/02_NATIVE-no_MSAA_shimmer.webp'},
+{l:'FSR1-Ultra_Quality',kd:'fsr1',nat:0,pct:77.0,rw:1811,rh:1946,ow:1811,oh:1946,g:1.856,g9:2.349,v:6166,b:1,n:16,dx:0,dy:0,bf:90,fl:2.714,f95:7.510,sh:'img/03_FSR1-Ultra_Quality_L.webp',fr:'img/03_FSR1-Ultra_Quality_frames.webp',ht:'img/03_FSR1-Ultra_Quality_shimmer.webp'},
+{l:'DLSS-auto (K)-Performance',kd:'dlss',nat:0,pct:50.0,rw:1176,rh:1264,ow:2352,oh:2528,g:1.623,g9:2.101,v:5589,b:1,n:16,dx:0,dy:0,bf:90,fl:1.122,f95:3.873,sh:'img/04_DLSS-auto-Performance_L.webp',fr:'img/04_DLSS-auto-Performance_frames.webp',ht:'img/04_DLSS-auto-Performance_shimmer.webp'},
+{l:'DLSS-auto (K)-Quality',kd:'dlss',nat:0,pct:66.7,rw:1568,rh:1686,ow:2352,oh:2528,g:1.990,g9:2.488,v:5733,b:1,n:16,dx:1,dy:0,bf:90,fl:1.025,f95:3.350,sh:'img/05_DLSS-auto-Quality_L.webp',fr:'img/05_DLSS-auto-Quality_frames.webp',ht:'img/05_DLSS-auto-Quality_shimmer.webp'},
+{l:'DLSS-auto (K)-DLAA',kd:'dlss',nat:0,pct:100.0,rw:2352,rh:2528,ow:2352,oh:2528,g:3.055,g9:3.598,v:6261,b:1,n:16,dx:0,dy:0,bf:90,fl:1.381,f95:4.275,sh:'img/06_DLSS-auto-DLAA_L.webp',fr:'img/06_DLSS-auto-DLAA_frames.webp',ht:'img/06_DLSS-auto-DLAA_shimmer.webp'},
+{l:'DLSS-J-Performance',kd:'dlss',nat:0,pct:50.0,rw:1176,rh:1264,ow:2352,oh:2528,g:1.816,g9:2.229,v:5521,b:1,n:16,dx:0,dy:0,bf:90,fl:1.163,f95:3.899,sh:'img/07_DLSS-J-Performance_L.webp',fr:'img/07_DLSS-J-Performance_frames.webp',ht:'img/07_DLSS-J-Performance_shimmer.webp'},
+{l:'DLSS-J-Quality',kd:'dlss',nat:0,pct:66.7,rw:1568,rh:1686,ow:2352,oh:2528,g:1.993,g9:2.491,v:5733,b:1,n:16,dx:1,dy:0,bf:90,fl:0.839,f95:2.669,sh:'img/08_DLSS-J-Quality_L.webp',fr:'img/08_DLSS-J-Quality_frames.webp',ht:'img/08_DLSS-J-Quality_shimmer.webp'},
+{l:'DLSS-J-DLAA',kd:'dlss',nat:0,pct:100.0,rw:2352,rh:2528,ow:2352,oh:2528,g:3.056,g9:3.602,v:6261,b:1,n:16,dx:0,dy:0,bf:90,fl:1.317,f95:4.058,sh:'img/09_DLSS-J-DLAA_L.webp',fr:'img/09_DLSS-J-DLAA_frames.webp',ht:'img/09_DLSS-J-DLAA_shimmer.webp'},
+{l:'DLSS-K-Performance',kd:'dlss',nat:0,pct:50.0,rw:1176,rh:1264,ow:2352,oh:2528,g:1.624,g9:2.118,v:5521,b:1,n:16,dx:0,dy:0,bf:90,fl:1.025,f95:3.453,sh:'img/10_DLSS-K-Performance_L.webp',fr:'img/10_DLSS-K-Performance_frames.webp',ht:'img/10_DLSS-K-Performance_shimmer.webp'},
+{l:'DLSS-K-Quality',kd:'dlss',nat:0,pct:66.7,rw:1568,rh:1686,ow:2352,oh:2528,g:1.995,g9:2.509,v:5733,b:1,n:16,dx:1,dy:0,bf:90,fl:1.026,f95:3.243,sh:'img/11_DLSS-K-Quality_L.webp',fr:'img/11_DLSS-K-Quality_frames.webp',ht:'img/11_DLSS-K-Quality_shimmer.webp'},
+{l:'DLSS-K-DLAA',kd:'dlss',nat:0,pct:100.0,rw:2352,rh:2528,ow:2352,oh:2528,g:3.062,g9:3.589,v:6261,b:1,n:16,dx:0,dy:0,bf:90,fl:1.321,f95:4.147,sh:'img/12_DLSS-K-DLAA_L.webp',fr:'img/12_DLSS-K-DLAA_frames.webp',ht:'img/12_DLSS-K-DLAA_shimmer.webp'},
+{l:'DLSS-L-Performance',kd:'dlss',nat:0,pct:50.0,rw:1176,rh:1264,ow:2352,oh:2528,g:1.787,g9:2.291,v:5571,b:1,n:16,dx:0,dy:0,bf:90,fl:1.250,f95:4.572,sh:'img/13_DLSS-L-Performance_L.webp',fr:'img/13_DLSS-L-Performance_frames.webp',ht:'img/13_DLSS-L-Performance_shimmer.webp'},
+{l:'DLSS-L-Quality',kd:'dlss',nat:0,pct:66.7,rw:1568,rh:1686,ow:2352,oh:2528,g:2.590,g9:3.168,v:5847,b:1,n:16,dx:1,dy:0,bf:90,fl:1.233,f95:4.088,sh:'img/14_DLSS-L-Quality_L.webp',fr:'img/14_DLSS-L-Quality_frames.webp',ht:'img/14_DLSS-L-Quality_shimmer.webp'},
+{l:'DLSS-L-DLAA',kd:'dlss',nat:0,pct:100.0,rw:2352,rh:2528,ow:2352,oh:2528,g:5.120,g9:5.303,v:6528,b:1,n:16,dx:0,dy:0,bf:90,fl:1.824,f95:5.745,sh:'img/15_DLSS-L-DLAA_L.webp',fr:'img/15_DLSS-L-DLAA_frames.webp',ht:'img/15_DLSS-L-DLAA_shimmer.webp'},
+{l:'DLSS-M-Performance',kd:'dlss',nat:0,pct:50.0,rw:1176,rh:1264,ow:2352,oh:2528,g:1.632,g9:2.129,v:5574,b:1,n:16,dx:0,dy:0,bf:90,fl:1.091,f95:4.129,sh:'img/16_DLSS-M-Performance_L.webp',fr:'img/16_DLSS-M-Performance_frames.webp',ht:'img/16_DLSS-M-Performance_shimmer.webp'},
+{l:'DLSS-M-Quality',kd:'dlss',nat:0,pct:66.7,rw:1568,rh:1686,ow:2352,oh:2528,g:2.312,g9:2.867,v:5852,b:1,n:16,dx:1,dy:0,bf:90,fl:1.255,f95:4.552,sh:'img/17_DLSS-M-Quality_L.webp',fr:'img/17_DLSS-M-Quality_frames.webp',ht:'img/17_DLSS-M-Quality_shimmer.webp'},
+{l:'DLSS-M-DLAA',kd:'dlss',nat:0,pct:100.0,rw:2352,rh:2528,ow:2352,oh:2528,g:4.129,g9:4.689,v:6540,b:1,n:16,dx:0,dy:0,bf:90,fl:2.243,f95:7.593,sh:'img/18_DLSS-M-DLAA_L.webp',fr:'img/18_DLSS-M-DLAA_frames.webp',ht:'img/18_DLSS-M-DLAA_shimmer.webp'},
+{l:'NATIVE-8x_MSAA-end',kd:'native',nat:1,pct:100.0,rw:2352,rh:2528,ow:2352,oh:2528,g:2.473,g9:2.971,v:6809,b:1,n:16,dx:0,dy:0,bf:90,fl:2.238,f95:6.863,sh:'img/19_NATIVE-end_L.webp',fr:'img/19_NATIVE-end_frames.webp',ht:'img/19_NATIVE-end_shimmer.webp'}
+];
+function $(i){return document.getElementById(i);}
+function hx(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+var tb=document.querySelector('#t tbody'),sl=$('sl'),sr=$('sr'),wp=$('wp'),lr=$('lr'),ll=$('ll'),ln=$('ln'),tl=$('tl'),tr=$('tr');
+var mode='h',k=0,speed=1,zoom=1,run=true,last=0,acc=0,wt=0,hold=-1,scale=1,shots={},auto=true,acyc=0,M=0;
+var R=B>=0?P[B]:null;
+function f(v,d){return v.toFixed(d);}
+function delta(v,ref,d,unit){if(ref==null)return '';var x=v-ref;var c=Math.abs(x)<Math.pow(10,-d)/2?'':(x>0?'up':'dn');return '<span class="'+c+'">'+(x>0?'+':'')+f(x,d)+(unit||'')+'</span>';}
+function pctd(v,ref){if(v==null||ref==null||ref<=0)return '';var x=(v/ref-1)*100;return '<span class="'+(x>0.5?'up':x<-0.5?'dn':'')+'">'+(x>0?'+':'')+f(x,0)+' %</span>';}
+function setup(){M=(W-2*MM>=64&&H-2*MM>=64)?MM:0;}
+P.forEach(function(p,i){
+ var row=document.createElement('tr');if(p.nat)row.className='nat';row.dataset.i=i;
+ var rs=p.nat?(p.ow?p.ow+' x '+p.oh+' (native)':'native'):(p.rw+' x '+p.rh+' ('+f(p.pct,1)+' %)');
+ row.innerHTML='<td>'+i+'</td><td>'+hx(p.l)+'</td><td>'+rs+'</td><td>'+f(p.g,2)+'</td><td>'+(R&&i!=B?delta(p.g,R.g,2,' ms'):'')+'</td><td>'+f(p.g9,2)+
+  '</td><td>'+f(p.v,0)+'</td><td>'+(R&&i!=B?delta(p.v,R.v,0,' MB'):'')+
+  '</td><td>'+(p.b?f(p.fl,2):'')+'</td><td>'+(R&&i!=B&&p.b&&R.b?pctd(p.fl,R.fl):'')+'</td>';
+ row.onclick=function(){if(B>=0)sl.value=B;sr.value=i;changed();};
+ tb.appendChild(row);
+ [sl,sr].forEach(function(s){var o=document.createElement('option');o.value=i;o.textContent=i+': '+p.l;s.appendChild(o);});
+});
+var dl=P.findIndex(function(p){return p.kd=='dlss';}),first=P.findIndex(function(p){return !p.nat;});
+sl.value=B>=0?B:0;sr.value=9<P.length?9:dl>=0?dl:(first>=0?first:(P.length>1?1:0));
+function L(){return P[+sl.value];}function Rt(){return P[+sr.value];}
+function loadShot(p,cb){if(!p.sh){cb(null);return;}if(shots[p.sh]){cb(shots[p.sh]);return;}var im=new Image();im.onload=function(){shots[p.sh]=im;cb(im);};im.onerror=function(){cb(null);};im.src=p.sh;}
+function view(){var a=L(),b=Rt();
+ if(mode=='s'){var im=shots[a.sh]||shots[b.sh];return im?{w:im.naturalWidth,h:im.naturalHeight}:null;}
+ if(!W||!a.b||!b.b)return null;return {w:W-2*M,h:H-2*M};}
+function layout(){var v=view();
+ $('none').textContent=mode=='s'?'No screenshot for this pair (it did not run, or it was turned off).':'No footage for this pair (the burst did not run, or it was turned off).';
+ $('none').style.display=v?'none':'block';wp.style.display=v?'block':'none';if(!v)return;
+ var avail=Math.max(200,document.body.clientWidth-40),availH=Math.max(200,window.innerHeight-160);
+ scale=Math.min(1,avail/v.w,mode=='s'?availH/v.h:1)*zoom;
+ wp.style.width=(v.w*scale)+'px';wp.style.height=(v.h*scale)+'px';
+ [[ll,L()],[lr,Rt()]].forEach(function(x){var e=x[0],p=x[1];e.style.imageRendering=zoom>1?'pixelated':'auto';
+  if(mode=='s'){e.style.backgroundImage=p.sh?'url('+p.sh+')':'none';e.style.backgroundSize=(v.w*scale)+'px '+(v.h*scale)+'px';}
+  else if(mode=='h'){e.style.backgroundImage='url('+p.ht+')';e.style.backgroundSize=(W*scale)+'px '+(H*scale)+'px';}
+  else{e.style.backgroundImage='url('+p.fr+')';e.style.backgroundSize=(W*scale)+'px '+(H*p.n*scale)+'px';}});
+ tl.textContent=L().l;tr.textContent=Rt().l;draw();}
+function draw(){if(wp.style.display=='none')return;
+ [[ll,L()],[lr,Rt()]].forEach(function(x){var e=x[0],p=x[1];
+  if(mode=='s')e.style.backgroundPosition='0 0';
+  else{var kk=mode=='f'?(k%p.n):0;e.style.backgroundPosition=(-(M+p.dx)*scale)+'px '+(-(M+p.dy+kk*H)*scale)+'px';}});
+ var cyc=4.5,t=wt%cyc,pos=t<0.5?0:t<3.5?(t-0.5)/3:1,q=hold>=0?hold:pos;
+ ll.style.clipPath='inset(0 '+((1-q)*100)+'% 0 0)';ln.style.left=(q*100)+'%';
+ $('fr').textContent=mode=='f'?('frame '+(k%L().n+1)+' / '+L().n):'';}
+function summary(){var a=L(),b=Rt();
+ $('sum').innerHTML='Right (<b>'+hx(b.l)+'</b>) compared with left (<b>'+hx(a.l)+'</b>): GPU '+f(b.g,2)+' ms ('+delta(b.g,a.g,2,' ms')+'), VRAM '+f(b.v,0)+
+  ' MB ('+delta(b.v,a.v,0,' MB')+')'+(a.b&&b.b?', shimmer '+f(b.fl,2)+' ('+pctd(b.fl,a.fl)+')':'');
+ document.querySelectorAll('#t tbody tr').forEach(function(r){r.classList.toggle('sel',+r.dataset.i==+sl.value||+r.dataset.i==+sr.value);});}
+function changed(){summary();if(mode=='s'){var n=0;[L(),Rt()].forEach(function(p){loadShot(p,function(){if(++n==2)layout();});});}else layout();}
+function fps(){var v=0,n=0;[L(),Rt()].forEach(function(p){if(p.bf>1){v+=p.bf;n++;}});return n?v/n:72;}
+function tick(t){if(last&&run){var dt=t-last;acc+=dt*speed;wt+=dt/1000;if(auto){var c=Math.floor(wt/4.5);if(c!=acyc){acyc=c;if(hold<0&&mode!='s')setMode(mode=='h'?'f':'h',true);}}var d=1000/fps();while(acc>=d){acc-=d;k++;}draw();}last=t;requestAnimationFrame(tick);}
+wp.onmousemove=function(e){var r=wp.getBoundingClientRect();hold=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));draw();};
+wp.ontouchmove=function(e){var r=wp.getBoundingClientRect();hold=Math.max(0,Math.min(1,(e.touches[0].clientX-r.left)/r.width));draw();};
+wp.onmouseleave=function(){hold=-1;};
+sl.onchange=changed;sr.onchange=changed;
+$('sw').onclick=function(){var x=sl.value;sl.value=sr.value;sr.value=x;changed();};
+function setAuto(on){auto=on;acyc=Math.floor(wt/4.5);$('au').classList.toggle('on',on);}
+function setMode(m,fromAuto){if(!fromAuto&&auto)setAuto(false);mode=m;document.querySelectorAll('button[data-m]').forEach(function(x){x.classList.toggle('on',x.dataset.m==m);});changed();}
+document.querySelectorAll('button[data-m]').forEach(function(b){b.onclick=function(){setMode(b.dataset.m);};});
+document.querySelectorAll('button[data-s]').forEach(function(b){b.onclick=function(){speed=+b.dataset.s;
+ document.querySelectorAll('button[data-s]').forEach(function(x){x.classList.toggle('on',x===b);});};});
+var pp=$('pp'),zm=$('zm');
+pp.onclick=function(){run=!run;pp.textContent=run?'Pause':'Play';};
+zm.onclick=function(){zoom=zoom>1?1:2;zm.classList.toggle('on',zoom>1);layout();};
+$('au').onclick=function(){setAuto(!auto);if(auto&&mode=='s')setMode('h',true);};
+window.onkeydown=function(e){if(e.target.tagName=='SELECT')return;
+ if(e.key==' '){e.preventDefault();pp.onclick();}
+ else if(e.key=='ArrowRight'){run=false;pp.textContent='Play';k++;draw();}
+ else if(e.key=='ArrowLeft'){run=false;pp.textContent='Play';k=Math.max(0,k-1);draw();}
+ else if(e.key=='z'||e.key=='Z')zm.onclick();else if(e.key=='x'||e.key=='X')$('sw').onclick();
+ else if(e.key=='a'||e.key=='A')$('au').onclick();
+ else if(e.key=='1')setMode('f');else if(e.key=='2')setMode('h');else if(e.key=='3')setMode('s');};
+window.onresize=layout;
+setup();
+// the crop size is the CSV's burst_w and burst_h (set in the data below); the first burst's picture is the fallback for an old CSV
+var firstBurst=P.find(function(p){return p.b;});
+if(!W&&firstBurst){var im0=new Image();im0.onload=function(){W=im0.naturalWidth;H=im0.naturalHeight;setup();changed();};im0.onerror=function(){changed();};im0.src=firstBurst.ht;}
+else changed();
+requestAnimationFrame(tick);
+</script></body></html>

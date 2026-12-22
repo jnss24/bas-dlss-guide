@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DLSS 5 | Blade &amp; Sorcery DLSS mod guide</title><link rel="stylesheet" href="assets/site.css"></head><body>
+<header><a class="brand" href="index.html">Blade &amp; Sorcery <b>DLSS mod</b></a><label class="find"><span>Find a setting</span><input id="q" type="search" autocomplete="off"></label><div id="hits" hidden></div></header>
+<div class="wrap"><nav aria-label="Pages"><a href="index.html">Start here</a><a href="picture.html">Picture and upscaling</a><a href="performance.html">Frame rate</a><a href="foveated.html">Sharp centre and eye tracking</a><a href="framegen.html">Frame generation</a><a href="dlss5.html" aria-current="page">DLSS 5</a><a href="occlusion.html">Ambient occlusion</a><a href="shafts.html">Light shafts</a><a href="detail.html">Detail and distance</a><a href="overlay.html">Overlay, voice and keys</a><a href="benchmark.html">Benchmark</a><a href="advanced.html">Advanced and file settings</a></nav><main>
+<h1>DLSS 5</h1>
+<p class="lead">An extra pass that redraws light, materials and fine detail with NVIDIA's AI. It costs a lot of GPU time, so get everything else running smoothly first.</p>
+
+<h2>DLSS 5 (add-on)</h2>
+<p>DLSS 5 is not an upscaler. It runs after the upscaler, on each eye, and redraws light, materials and fine detail. It is off when the game starts.</p>
+
+<p>It needs an RTX card, DLSS as the upscaler, and Foveated upscaling on. While it runs, dynamic resolution waits. The picture can stop for a moment while it starts.</p>
+
+<h3>The file you add</h3>
+<p>DLSS 5 needs your own copy of NVIDIA's DLSS 5 file, nvngx_dlssnr.dll, version 310.8.x or 310.9.x. The mod package does not include that file. The installer does not download it, and it does not say where to get it.</p>
+<p>Copy the file into the dlss5 folder that Install.bat makes, next to the bridge file the installer copies there. Or set <code>runtime=</code> in the [DLSS5] section of BasDLSS.ini to the file's full path, then run Install.bat again.</p>
+
+<h3>Models and strength</h3>
+<p>The DLSS 5 Preset row picks one of NVIDIA's two models. Model B is newer and lighter. Model A has a different look. With the older file, only model A runs.</p>
+<p>DLSS 5 Overall Intensity sets how much of the change you see. 1.0 is all of it. Lower it if the picture looks overdone.</p>
+
+<h3>Eyes take turns</h3>
+<p><strong>Keep DLSS 5 eyes take turns on.</strong> It halves what DLSS 5 costs. Each eye runs DLSS 5 on every other frame, and reuses its last change in between. With it off, DLSS 5 costs about twice as much.</p>
+
+<figure>
+<svg viewBox="0 0 640 170" role="img" aria-label="Eight cells in two rows, one row per eye and one column per frame. The left eye runs DLSS 5 on frames 1 and 3 and reuses its last change on frames 2 and 4. The right eye does the opposite.">
+<text x="228" y="26" text-anchor="middle" font-size="15" style="fill:var(--soft)">Frame 1</text>
+<text x="338" y="26" text-anchor="middle" font-size="15" style="fill:var(--soft)">Frame 2</text>
+<text x="448" y="26" text-anchor="middle" font-size="15" style="fill:var(--soft)">Frame 3</text>
+<text x="558" y="26" text-anchor="middle" font-size="15" style="fill:var(--soft)">Frame 4</text>
+<text x="12" y="70" font-size="16" style="fill:var(--ink)">Left eye</text>
+<text x="12" y="134" font-size="16" style="fill:var(--ink)">Right eye</text>
+<rect x="180" y="40" width="96" height="48" rx="6" style="fill:var(--acc);stroke:none"/>
+<text x="228" y="70" text-anchor="middle" font-size="16" style="fill:var(--bg)">Runs</text>
+<rect x="290" y="40" width="96" height="48" rx="6" style="fill:var(--note);stroke:var(--line)" stroke-width="1.5"/>
+<text x="338" y="70" text-anchor="middle" font-size="16" style="fill:var(--ink)">Reuses</text>
+<rect x="400" y="40" width="96" height="48" rx="6" style="fill:var(--acc);stroke:none"/>
+<text x="448" y="70" text-anchor="middle" font-size="16" style="fill:var(--bg)">Runs</text>
+<rect x="510" y="40" width="96" height="48" rx="6" style="fill:var(--note);stroke:var(--line)" stroke-width="1.5"/>
+<text x="558" y="70" text-anchor="middle" font-size="16" style="fill:var(--ink)">Reuses</text>
+<rect x="180" y="104" width="96" height="48" rx="6" style="fill:var(--note);stroke:var(--line)" stroke-width="1.5"/>
+<text x="228" y="134" text-anchor="middle" font-size="16" style="fill:var(--ink)">Reuses</text>
+<rect x="290" y="104" width="96" height="48" rx="6" style="fill:var(--acc);stroke:none"/>
+<text x="338" y="134" text-anchor="middle" font-size="16" style="fill:var(--bg)">Runs</text>
+<rect x="400" y="104" width="96" height="48" rx="6" style="fill:var(--note);stroke:var(--line)" stroke-width="1.5"/>
+<text x="448" y="134" text-anchor="middle" font-size="16" style="fill:var(--ink)">Reuses</text>
+<rect x="510" y="104" width="96" height="48" rx="6" style="fill:var(--acc);stroke:none"/>
+<text x="558" y="134" text-anchor="middle" font-size="16" style="fill:var(--bg)">Runs</text>
+</svg>
+<figcaption>Each eye takes its turn. The left eye runs DLSS 5 on odd frames, the right eye on even frames, and each reuses its last change in between.</figcaption>
+</figure>
+
+<h3>Cost</h3>
+<p>DLSS 5 is one of the heaviest settings, and it uses video memory. Two passes give a stronger effect for more GPU time. Two passes are refused when video memory is short. In this version First pass boost only acts with 2 passes.</p>
+<p>The DLSS 5 test switches are on the <a href="advanced.html">Advanced and file settings</a> page.</p>
+
+<div class="scroll"><table class="settings"><thead><tr><th>Setting</th><th>What it does and when to change it</th><th>Default</th><th>Other choices</th></tr></thead><tbody>
+<tr id="s-dlss-5-add-on"><td data-label="Setting"><strong>DLSS 5 (add-on)</strong></td><td data-label="What it does and when to change it">The main switch. Get the rest running smoothly first, then try it. The picture can stop for a moment while it starts. Key Ctrl+Numpad9.</td><td data-label="Default">Off</td><td data-label="Other choices">On</td></tr>
+<tr id="s-dlss-5-preset"><td data-label="Setting"><strong>DLSS 5 Preset</strong></td><td data-label="What it does and when to change it">Which of NVIDIA&#x27;s two models runs. B is newer and lighter. A has a different look. With the older DLSS 5 file only A runs. Key Ctrl+Y.</td><td data-label="Default">Model B</td><td data-label="Other choices">Model A</td></tr>
+<tr id="s-dlss-5-overall-intensity"><td data-label="Setting"><strong>DLSS 5 Overall Intensity</strong></td><td data-label="What it does and when to change it">How much of DLSS 5&#x27;s change you see. 1.0 is all of it. Lower it if the picture looks overdone. Keys Ctrl+F5 and Ctrl+F6.</td><td data-label="Default">1.0</td><td data-label="Other choices">0.4, 0.6, 0.8</td></tr>
+<tr id="s-dlss-5-light-and-detail"><td data-label="Setting"><strong>DLSS 5 light and detail</strong></td><td data-label="What it does and when to change it">How much of its light and fine detail is kept. 100 % is DLSS 5&#x27;s normal amount, above that exaggerates it. Raise it for a stronger effect.</td><td data-label="Default">50 %</td><td data-label="Other choices">0 % to 200 %, steps of 10</td></tr>
+<tr id="s-dlss-5-colour-change"><td data-label="Setting"><strong>DLSS 5 colour change</strong></td><td data-label="What it does and when to change it">How far it may change colours. 100 % is DLSS 5&#x27;s normal amount. Lower stays closer to the game&#x27;s colours.</td><td data-label="Default">50 %</td><td data-label="Other choices">0 % to 200 %, steps of 10</td></tr>
+<tr id="s-dlss-5-quality"><td data-label="Setting"><strong>DLSS 5 quality</strong></td><td data-label="What it does and when to change it">The quality mode DLSS 5 is told to work at. Follow uses the one from the Upscaler page.</td><td data-label="Default">DLAA</td><td data-label="Other choices">Follow, Quality, Balanced, Performance, Ultra Performance</td></tr>
+<tr id="s-dlss-5-on-virtual-desktop"><td data-label="Setting"><strong>DLSS 5 on Virtual Desktop</strong></td><td data-label="What it does and when to change it">Off makes DLSS 5 wait while you use Virtual Desktop. On lets it run there too. It makes no difference over Link.</td><td data-label="Default">Off</td><td data-label="Other choices">On</td></tr>
+<tr id="s-dlss-5-style"><td data-label="Setting"><strong>DLSS 5 Style</strong></td><td data-label="What it does and when to change it">Three looks built into NVIDIA&#x27;s model. NVIDIA doesn&#x27;t document them, so pick by eye. Key Ctrl+F7.</td><td data-label="Default">Default</td><td data-label="Other choices">Natural, Cinematic</td></tr>
+<tr id="s-colour-rules"><td data-label="Setting"><strong>Colour rules</strong></td><td data-label="What it does and when to change it">Keeps DLSS 5&#x27;s colours close to the game&#x27;s. Turn it off to see DLSS 5&#x27;s own colours. Key Ctrl+F8.</td><td data-label="Default">On</td><td data-label="Other choices">Off</td></tr>
+<tr id="s-colour-follows-the-game"><td data-label="Setting"><strong>Colour follows the game</strong></td><td data-label="What it does and when to change it">How strongly those rules work. 100 % keeps the game&#x27;s colours, lower lets DLSS 5 use more of its own. Key Ctrl+4.</td><td data-label="Default">50 %</td><td data-label="Other choices">0 % to 100 %, steps of 5</td></tr>
+<tr id="s-dlss-5-colour-state"><td data-label="Setting"><strong>DLSS 5 colour state</strong></td><td data-label="What it does and when to change it">Stops colours from drifting as you look around. The times set how slowly they may change. Lock keeps the game&#x27;s overall colour and lets DLSS 5 change only detail. Key Ctrl+8.</td><td data-label="Default">Lock</td><td data-label="Other choices">Off, 0.1 s, 0.3 s, 1 s</td></tr>
+<tr id="s-steady-exposure"><td data-label="Setting"><strong>Steady exposure</strong></td><td data-label="What it does and when to change it">Keeps the brightness from pumping up and down as you turn your head. Leave it on. Key Ctrl+F9.</td><td data-label="Default">On</td><td data-label="Other choices">Off</td></tr>
+<tr id="s-dlss-5-eyes-take-turns"><td data-label="Setting"><strong>DLSS 5 eyes take turns</strong></td><td data-label="What it does and when to change it"><strong>Keep it on: it halves what DLSS 5 costs.</strong> Each eye runs DLSS 5 every other frame and reuses its last change in between. Off costs about twice as much. Key Ctrl+A.</td><td data-label="Default">On</td><td data-label="Other choices">Off</td></tr>
+<tr id="s-dlss-5-work-size"><td data-label="Setting"><strong>DLSS 5 work size</strong></td><td data-label="What it does and when to change it">DLSS 5 works on a smaller copy of the picture. Smaller is faster and softer. Only used while Warped grid is off. Key Ctrl+Numpad6.</td><td data-label="Default">85 %</td><td data-label="Other choices">50 %, 70 %, Full</td></tr>
+<tr id="s-dlss-5-border-blend"><td data-label="Setting"><strong>DLSS 5 border blend</strong></td><td data-label="What it does and when to change it">Fades DLSS 5&#x27;s change softly into the edges of the view. Turn it on if you can see where its area ends. Key Ctrl+0.</td><td data-label="Default">Off</td><td data-label="Other choices">On</td></tr>
+<tr id="s-dlss-5-passes"><td data-label="Setting"><strong>DLSS 5 passes</strong></td><td data-label="What it does and when to change it">Two passes give a stronger effect for more GPU time. Refused when video memory is short. Key Ctrl+Numpad8.</td><td data-label="Default">1 pass</td><td data-label="Other choices">2 passes</td></tr>
+<tr id="s-first-pass-boost"><td data-label="Setting"><strong>First pass boost</strong></td><td data-label="What it does and when to change it">Multiplies the change made by the first pass. 1 is no boost. In this version it only acts with 2 passes.</td><td data-label="Default">3</td><td data-label="Other choices">1 to 10, steps of 0.5</td></tr>
+<tr id="s-second-pass-boost"><td data-label="Setting"><strong>Second pass boost</strong></td><td data-label="What it does and when to change it">The same for the second pass. Only used with 2 passes. Lower both if the picture looks harsh.</td><td data-label="Default">3</td><td data-label="Other choices">1 to 10, steps of 0.5</td></tr>
+<tr id="s-pass-2-strength"><td data-label="Setting"><strong>Pass 2 strength</strong></td><td data-label="What it does and when to change it">How much of the second pass is mixed in. Only used with 2 passes.</td><td data-label="Default">100 %</td><td data-label="Other choices">50 %, 60 %, 70 %, 80 %, 90 %</td></tr></tbody></table></div>
+
+<h2>DLSS 5 fine tuning</h2>
+<p>These settings change how DLSS 5 looks in detail. The defaults suit most people. Change one only when you see the problem it fixes.</p>
+
+<h3>Edge light</h3>
+<p>DLSS 5 adds light along strong edges, such as a window frame against the sky. Edge light decides what happens to that light. Overshoot only, the default, removes the glow and keeps the rest. The other choices are Off, Both sides and Bright side.</p>
+
+<h3>DLSS 5 steady</h3>
+<p>DLSS 5 steady holds the change still over time, so fine detail doesn't flicker. Motion hold, the default, also helps while you move. Lower levels react faster but flicker more.</p>
+
+
+
+<h3>Warped grid</h3>
+<p>The warped grid spreads DLSS 5 over the whole eye. It is dense in the middle and thinner at the edges. With it off, DLSS 5 covers only the sharp middle. Warp centre sets how dense the grid is in the middle. Higher is sharper and costs more.</p>
+
+<figure>
+<svg viewBox="0 0 640 250" role="img" aria-label="One eye's view drawn as a grid of dots. The dots are close together in the middle and farther apart toward the edges, which is how the warped grid spreads DLSS 5 over the eye.">
+<rect x="40" y="20" width="560" height="200" rx="24" style="fill:var(--panel);stroke:var(--line)" stroke-width="2"/>
+<g style="fill:var(--ink)">
+<circle cx="60.0" cy="40.0" r="2.6"/>
+<circle cx="60.0" cy="78.2" r="2.6"/>
+<circle cx="60.0" cy="106.2" r="2.6"/>
+<circle cx="60.0" cy="120.0" r="2.6"/>
+<circle cx="60.0" cy="133.8" r="2.6"/>
+<circle cx="60.0" cy="161.8" r="2.6"/>
+<circle cx="60.0" cy="200.0" r="2.6"/>
+<circle cx="116.8" cy="40.0" r="2.6"/>
+<circle cx="116.8" cy="78.2" r="2.6"/>
+<circle cx="116.8" cy="106.2" r="2.6"/>
+<circle cx="116.8" cy="120.0" r="2.6"/>
+<circle cx="116.8" cy="133.8" r="2.6"/>
+<circle cx="116.8" cy="161.8" r="2.6"/>
+<circle cx="116.8" cy="200.0" r="2.6"/>
+<circle cx="168.2" cy="40.0" r="2.6"/>
+<circle cx="168.2" cy="78.2" r="2.6"/>
+<circle cx="168.2" cy="106.2" r="2.6"/>
+<circle cx="168.2" cy="120.0" r="2.6"/>
+<circle cx="168.2" cy="133.8" r="2.6"/>
+<circle cx="168.2" cy="161.8" r="2.6"/>
+<circle cx="168.2" cy="200.0" r="2.6"/>
+<circle cx="213.8" cy="40.0" r="2.6"/>
+<circle cx="213.8" cy="78.2" r="2.6"/>
+<circle cx="213.8" cy="106.2" r="2.6"/>
+<circle cx="213.8" cy="120.0" r="2.6"/>
+<circle cx="213.8" cy="133.8" r="2.6"/>
+<circle cx="213.8" cy="161.8" r="2.6"/>
+<circle cx="213.8" cy="200.0" r="2.6"/>
+<circle cx="253.0" cy="40.0" r="2.6"/>
+<circle cx="253.0" cy="78.2" r="2.6"/>
+<circle cx="253.0" cy="106.2" r="2.6"/>
+<circle cx="253.0" cy="120.0" r="2.6"/>
+<circle cx="253.0" cy="133.8" r="2.6"/>
+<circle cx="253.0" cy="161.8" r="2.6"/>
+<circle cx="253.0" cy="200.0" r="2.6"/>
+<circle cx="285.0" cy="40.0" r="2.6"/>
+<circle cx="285.0" cy="78.2" r="2.6"/>
+<circle cx="285.0" cy="106.2" r="2.6"/>
+<circle cx="285.0" cy="120.0" r="2.6"/>
+<circle cx="285.0" cy="133.8" r="2.6"/>
+<circle cx="285.0" cy="161.8" r="2.6"/>
+<circle cx="285.0" cy="200.0" r="2.6"/>
+<circle cx="308.4" cy="40.0" r="2.6"/>
+<circle cx="308.4" cy="78.2" r="2.6"/>
+<circle cx="308.4" cy="106.2" r="2.6"/>
+<circle cx="308.4" cy="120.0" r="2.6"/>
+<circle cx="308.4" cy="133.8" r="2.6"/>
+<circle cx="308.4" cy="161.8" r="2.6"/>
+<circle cx="308.4" cy="200.0" r="2.6"/>
+<circle cx="320.0" cy="40.0" r="2.6"/>
+<circle cx="320.0" cy="78.2" r="2.6"/>
+<circle cx="320.0" cy="106.2" r="2.6"/>
+<circle cx="320.0" cy="120.0" r="2.6"/>
+<circle cx="320.0" cy="133.8" r="2.6"/>
+<circle cx="320.0" cy="161.8" r="2.6"/>
+<circle cx="320.0" cy="200.0" r="2.6"/>
+<circle cx="331.6" cy="40.0" r="2.6"/>
+<circle cx="331.6" cy="78.2" r="2.6"/>
+<circle cx="331.6" cy="106.2" r="2.6"/>
+<circle cx="331.6" cy="120.0" r="2.6"/>
+<circle cx="331.6" cy="133.8" r="2.6"/>
+<circle cx="331.6" cy="161.8" r="2.6"/>
+<circle cx="331.6" cy="200.0" r="2.6"/>
+<circle cx="355.0" cy="40.0" r="2.6"/>
+<circle cx="355.0" cy="78.2" r="2.6"/>
+<circle cx="355.0" cy="106.2" r="2.6"/>
+<circle cx="355.0" cy="120.0" r="2.6"/>
+<circle cx="355.0" cy="133.8" r="2.6"/>
+<circle cx="355.0" cy="161.8" r="2.6"/>
+<circle cx="355.0" cy="200.0" r="2.6"/>
+<circle cx="387.0" cy="40.0" r="2.6"/>
+<circle cx="387.0" cy="78.2" r="2.6"/>
+<circle cx="387.0" cy="106.2" r="2.6"/>
+<circle cx="387.0" cy="120.0" r="2.6"/>
+<circle cx="387.0" cy="133.8" r="2.6"/>
+<circle cx="387.0" cy="161.8" r="2.6"/>
+<circle cx="387.0" cy="200.0" r="2.6"/>
+<circle cx="426.2" cy="40.0" r="2.6"/>
+<circle cx="426.2" cy="78.2" r="2.6"/>
+<circle cx="426.2" cy="106.2" r="2.6"/>
+<circle cx="426.2" cy="120.0" r="2.6"/>
+<circle cx="426.2" cy="133.8" r="2.6"/>
+<circle cx="426.2" cy="161.8" r="2.6"/>
+<circle cx="426.2" cy="200.0" r="2.6"/>
+<circle cx="471.8" cy="40.0" r="2.6"/>
+<circle cx="471.8" cy="78.2" r="2.6"/>
+<circle cx="471.8" cy="106.2" r="2.6"/>
+<circle cx="471.8" cy="120.0" r="2.6"/>
+<circle cx="471.8" cy="133.8" r="2.6"/>
+<circle cx="471.8" cy="161.8" r="2.6"/>
+<circle cx="471.8" cy="200.0" r="2.6"/>
+<circle cx="523.2" cy="40.0" r="2.6"/>
+<circle cx="523.2" cy="78.2" r="2.6"/>
+<circle cx="523.2" cy="106.2" r="2.6"/>
+<circle cx="523.2" cy="120.0" r="2.6"/>
+<circle cx="523.2" cy="133.8" r="2.6"/>
+<circle cx="523.2" cy="161.8" r="2.6"/>
+<circle cx="523.2" cy="200.0" r="2.6"/>
+<circle cx="580.0" cy="40.0" r="2.6"/>
+<circle cx="580.0" cy="78.2" r="2.6"/>
+<circle cx="580.0" cy="106.2" r="2.6"/>
+<circle cx="580.0" cy="120.0" r="2.6"/>
+<circle cx="580.0" cy="133.8" r="2.6"/>
+<circle cx="580.0" cy="161.8" r="2.6"/>
+<circle cx="580.0" cy="200.0" r="2.6"/>
+</g>
+<text x="320" y="246" text-anchor="middle" font-size="16" style="fill:var(--soft)">Dense in the middle, thinner at the edges</text>
+</svg>
+<figcaption>A schematic of the warped grid. Each dot is a place where DLSS 5 works. Warp fall-off sets how far from the middle the thinning starts, and Warp density sets how dense the grid is at the edge.</figcaption>
+</figure>
+
+<h3>Faces, surfaces and colour</h3>
+<p>DLSS 5 Local Tone Intensity and DLSS 5 Structure Intensity change how much DLSS 5 reshapes light, and surfaces such as stone, wood and cloth. 1 is normal. DLSS 5 Character/Skin Structure is the same for skin and characters, and it only works with DLSS 5 Character Mask on. Lower it if faces look too rough.</p>
+<p>Colour rules keep DLSS 5's colours close to the game's. Colour follows the game sets how strongly they work. 100 % keeps the game's colours. Lower lets DLSS 5 use more of its own.</p>
+
+<div class="scroll"><table class="settings"><thead><tr><th>Setting</th><th>What it does and when to change it</th><th>Default</th><th>Other choices</th></tr></thead><tbody>
+<tr id="s-dlss-5-local-tone-intensity"><td data-label="Setting"><strong>DLSS 5 Local Tone Intensity</strong></td><td data-label="What it does and when to change it">How much DLSS 5 reshapes light and shade in small areas. 1 is normal, 0 none, 2 strong. Key Ctrl+1.</td><td data-label="Default">1</td><td data-label="Other choices">0 to 2, steps of 0.1</td></tr>
+<tr id="s-dlss-5-structure-intensity"><td data-label="Setting"><strong>DLSS 5 Structure Intensity</strong></td><td data-label="What it does and when to change it">How much it changes surfaces such as stone, wood and cloth. 1 is normal. Key Ctrl+2.</td><td data-label="Default">1</td><td data-label="Other choices">0 to 2, steps of 0.1</td></tr>
+<tr id="s-dlss-5-character-skin-structure"><td data-label="Setting"><strong>DLSS 5 Character/Skin Structure</strong></td><td data-label="What it does and when to change it">The same for skin and characters. Only works with Character Mask on. Lower it if faces look too rough. Key Ctrl+3.</td><td data-label="Default">2</td><td data-label="Other choices">0 to 2, steps of 0.1</td></tr>
+<tr id="s-dlss-5-character-mask"><td data-label="Setting"><strong>DLSS 5 Character Mask</strong></td><td data-label="What it does and when to change it">Lets DLSS 5 decide which areas are characters and treat them separately.</td><td data-label="Default">On</td><td data-label="Other choices">Off</td></tr>
+<tr id="s-dlss-5-ui-correction"><td data-label="Setting"><strong>DLSS 5 UI Correction</strong></td><td data-label="What it does and when to change it">Treats menus and text more gently, so lettering stays clean.</td><td data-label="Default">On</td><td data-label="Other choices">Off</td></tr>
+<tr id="s-keep-particles"><td data-label="Setting"><strong>Keep particles</strong></td><td data-label="What it does and when to change it">Keeps sparks, ash and snow as the game draws them. Turn it on if DLSS 5 smears them.</td><td data-label="Default">Off</td><td data-label="Other choices">On</td></tr>
+<tr id="s-edge-light"><td data-label="Setting"><strong>Edge light</strong></td><td data-label="What it does and when to change it">What happens to the light DLSS 5 adds along strong edges, such as a window frame against the sky. Overshoot only removes the glow and keeps the rest.</td><td data-label="Default">Overshoot only</td><td data-label="Other choices">Off, Both sides, Bright side</td></tr>
+<tr id="s-upscale-look"><td data-label="Setting"><strong>Upscale look</strong></td><td data-label="What it does and when to change it">How DLSS 5&#x27;s smaller result is enlarged again. Edge-aware keeps borders tighter. Key Ctrl+Numpad7.</td><td data-label="Default">Smooth</td><td data-label="Other choices">Edge-aware</td></tr>
+<tr id="s-dlss-5-steady"><td data-label="Setting"><strong>DLSS 5 steady</strong></td><td data-label="What it does and when to change it">Holds DLSS 5&#x27;s change still over time, so fine detail doesn&#x27;t flicker. Motion hold also helps while you move. Lower levels react faster but flicker more. Key Ctrl+5.</td><td data-label="Default">Motion hold</td><td data-label="Other choices">Off, Low, Medium, High</td></tr>
+<tr id="s-low-hold"><td data-label="Setting"><strong>Low hold</strong></td><td data-label="What it does and when to change it">Holds the broad changes still, so large areas don&#x27;t pulse. Higher holds more.</td><td data-label="Default">Level 3</td><td data-label="Other choices">Off, Level 1, Level 2</td></tr>
+<tr id="s-warped-grid"><td data-label="Setting"><strong>Warped grid</strong></td><td data-label="What it does and when to change it">Spreads DLSS 5 over the whole eye, dense in the middle and thinner at the edges. Off limits it to the sharp middle.</td><td data-label="Default">On</td><td data-label="Other choices">Off</td></tr>
+<tr id="s-warp-centre"><td data-label="Setting"><strong>Warp centre</strong></td><td data-label="What it does and when to change it">How dense that grid is in the middle. Higher is sharper and costs more. This replaces Work size while the grid is on.</td><td data-label="Default">70 %</td><td data-label="Other choices">25 %, 50 %, 100 %</td></tr>
+<tr id="s-warp-density"><td data-label="Setting"><strong>Warp density</strong></td><td data-label="What it does and when to change it">How dense it is at the edge of the eye. Lower is faster and softer there.</td><td data-label="Default">50 %</td><td data-label="Other choices">33 %, 70 %</td></tr>
+<tr id="s-warp-fall-off"><td data-label="Setting"><strong>Warp fall-off</strong></td><td data-label="What it does and when to change it">How far from the middle it starts to thin out.</td><td data-label="Default">50 %</td><td data-label="Other choices">25 %, 75 %</td></tr></tbody></table></div>
+
+<footer><a class="prev" href="framegen.html">Frame generation</a><a class="next" href="occlusion.html">Ambient occlusion</a></footer></main></div>
+<script src="assets/search.js"></script><script src="assets/site.js"></script></body></html>

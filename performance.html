@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Frame rate | Blade &amp; Sorcery DLSS mod guide</title><link rel="stylesheet" href="assets/site.css"></head><body>
+<header><a class="brand" href="index.html">Blade &amp; Sorcery <b>DLSS mod</b></a><label class="find"><span>Find a setting</span><input id="q" type="search" autocomplete="off"></label><div id="hits" hidden></div></header>
+<div class="wrap"><nav aria-label="Pages"><a href="index.html">Start here</a><a href="picture.html">Picture and upscaling</a><a href="performance.html" aria-current="page">Frame rate</a><a href="foveated.html">Sharp centre and eye tracking</a><a href="framegen.html">Frame generation</a><a href="dlss5.html">DLSS 5</a><a href="occlusion.html">Ambient occlusion</a><a href="shafts.html">Light shafts</a><a href="detail.html">Detail and distance</a><a href="overlay.html">Overlay, voice and keys</a><a href="benchmark.html">Benchmark</a><a href="advanced.html">Advanced and file settings</a></nav><main>
+<h1>Frame rate</h1>
+<p class="lead">The mod keeps your headset's frame rate by changing the picture size by itself. This page covers that, the settings for when the processor is the limit, and Low VRAM mode for cards with 8 GB or less.</p>
+
+<h2>Dynamic resolution</h2>
+<p>When a scene gets heavy, the mod lowers the render size, which is the size the game draws at. When there is room, it raises the size again. When a frame is late because of the graphics card, it lowers the size for a while. Leave it on. Press <b>F8</b> to turn it off and back on, for example to compare.</p>
+<figure>
+<svg viewBox="0 0 640 330" role="img" aria-label="Three rows over time. The load on the card rises in a heavy fight and falls after it. The render size drops during the fight and comes back up. The output size stays in a band around your setting and moves inside that band.">
+<style>
+.pf-fight{fill:var(--note)}
+.pf-load-area{fill:var(--soft);fill-opacity:.25}
+.pf-load{fill:none;stroke:var(--soft);stroke-width:2.5}
+.pf-guide{fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:4 4}
+.pf-render{fill:none;stroke:var(--acc);stroke-width:3}
+.pf-band{fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:3 3}
+.pf-set{fill:none;stroke:var(--soft);stroke-width:2;stroke-dasharray:2 4}
+.pf-out{fill:none;stroke:var(--ink);stroke-width:2.5}
+.pf-t{fill:var(--ink);font:600 15px "Segoe UI",system-ui,sans-serif}
+.pf-s{fill:var(--soft);font:14px "Segoe UI",system-ui,sans-serif}
+</style>
+<rect class="pf-fight" x="340" y="30" width="150" height="250"/>
+<text class="pf-s" x="415" y="22" text-anchor="middle">heavy fight</text>
+<path class="pf-load-area" d="M170 96 H330 L355 44 H470 L495 96 H620 V104 H170 Z"/>
+<path class="pf-load" d="M170 96 H330 L355 44 H470 L495 96 H620"/>
+<text class="pf-t" x="12" y="68">Load on the card</text>
+<text class="pf-s" x="12" y="88">heavy in a fight</text>
+<path class="pf-guide" d="M170 125 H620"/>
+<path class="pf-guide" d="M170 182 H620"/>
+<path class="pf-render" d="M170 125 H340 L360 160 H470 L500 125 H620"/>
+<text class="pf-s" x="616" y="119" text-anchor="end">highest</text>
+<text class="pf-s" x="616" y="178" text-anchor="end">lowest</text>
+<text class="pf-t" x="12" y="146">Render size</text>
+<text class="pf-s" x="12" y="166">moves with the load</text>
+<rect class="pf-band" x="170" y="212" width="450" height="52"/>
+<path class="pf-set" d="M170 238 H620"/>
+<path class="pf-out" d="M170 226 H330 L355 256 H475 L500 222 H620"/>
+<text class="pf-t" x="12" y="234">Output size</text>
+<text class="pf-s" x="12" y="254">stays or moves</text>
+<text class="pf-s" x="12" y="300">Dotted line: your output setting.</text>
+<text class="pf-s" x="12" y="320">Solid lines: what moves. Band: the output limit you set.</text>
+</svg>
+<figcaption>Dynamic resolution in a heavy fight. Time runs left to right, not to scale. The render size moves between your highest and lowest render size. With Render resolution only, the output stays at your setting. With Render + output resolution (the default), the output moves too, inside the band you set.</figcaption>
+</figure>
+
+<p>Dynamic resolution has three choices:</p>
+<ul>
+<li><b>Off</b> keeps everything fixed.</li>
+<li><b>Render resolution</b> moves only the size the game draws at. The output stays at your setting.</li>
+<li><b>Render + output resolution</b> (default) moves the size of the finished picture too. It gets smaller when the render size alone is not enough, and larger than your game setting, up to 130 %, when there is room.</li>
+</ul>
+<ul class="facts"><li>Default: <b>Render + output resolution</b></li><li>Key: <b>F8</b> off and on, <b>Ctrl+D</b> fast or normal</li><li>File: <b>drs</b> (0 off, 1 render, 2 render + output)</li></ul>
+<p>Reaction speed is the same choice as Ctrl+D. Fast drops sooner in heavy scenes and recovers sooner. Normal changes less often.</p>
+<p><b>A good first try:</b> keep the defaults. If the picture stutters, lower Highest output size to 100 %, as the <a href="index.html">Start here</a> page says.</p>
+<div class="scroll"><table class="settings"><thead><tr><th>Setting</th><th>What it does and when to change it</th><th>Default</th><th>Other choices</th></tr></thead><tbody>
+<tr id="s-dynamic-resolution"><td data-label="Setting"><strong>Dynamic resolution</strong></td><td data-label="What it does and when to change it">Render resolution changes only the size the game draws at. Render + output resolution also changes the size of the finished picture: smaller in heavy scenes, larger when there&#x27;s room. Off keeps everything fixed.</td><td data-label="Default">Render + output resolution</td><td data-label="Other choices">Off, Render resolution</td></tr>
+<tr id="s-lowest-render-size"><td data-label="Setting"><strong>Lowest render size</strong></td><td data-label="What it does and when to change it">The smallest the game may be drawn. Lower protects the frame rate but looks blurrier. DLSS never goes under 50 %, so 33 % and 40 % only count with other upscalers.</td><td data-label="Default">50 %</td><td data-label="Other choices">33 %, 40 %, 58 %, 67 %</td></tr>
+<tr id="s-highest-render-size"><td data-label="Setting"><strong>Highest render size</strong></td><td data-label="What it does and when to change it">The largest it may be drawn. Upscaler quality lets that row decide. A lower number saves GPU time in light scenes.</td><td data-label="Default">Upscaler quality</td><td data-label="Other choices">100 %, 90 %, 83 %, 75 %, 67 %, 58 %, 50 %</td></tr>
+<tr id="s-headset-refresh-rate"><td data-label="Setting"><strong>Headset refresh rate</strong></td><td data-label="What it does and when to change it">The frame rate it aims for. Leave it on Auto. Set it by hand only if the overlay shows the wrong rate.</td><td data-label="Default">Auto</td><td data-label="Other choices">72 Hz, 80 Hz, 90 Hz, 120 Hz</td></tr>
+<tr id="s-reaction-speed"><td data-label="Setting"><strong>Reaction speed</strong></td><td data-label="What it does and when to change it">Fast drops sooner in heavy scenes and recovers sooner. Normal changes less often. Key Ctrl+D.</td><td data-label="Default">Fast</td><td data-label="Other choices">Normal</td></tr>
+<tr id="s-gpu-time-target"><td data-label="Setting"><strong>GPU time target</strong></td><td data-label="What it does and when to change it">How much of each frame&#x27;s time the graphics card may use. Lower leaves more room against stutter. Higher gives a sharper picture.</td><td data-label="Default">85 %</td><td data-label="Other choices">75 %, 80 %, 90 %, 95 %</td></tr>
+<tr id="s-lowest-output-size"><td data-label="Setting"><strong>Lowest output size</strong></td><td data-label="What it does and when to change it">With Render + output: the smallest the finished picture may get, as a share of the game&#x27;s own resolution setting. Lower protects the frame rate, higher keeps the picture sharper.</td><td data-label="Default">70 %</td><td data-label="Other choices">50 %, 60 %, 80 %, 90 %, 100 %</td></tr>
+<tr id="s-highest-output-size"><td data-label="Setting"><strong>Highest output size</strong></td><td data-label="What it does and when to change it">With Render + output: the largest it may get. Above 100 % is sharper and needs more video memory. Lower it if you run short.</td><td data-label="Default">130 %</td><td data-label="Other choices">100 %, 110 %, 120 %, 140 %, 150 %</td></tr>
+<tr id="s-output-stays-near-your-setting"><td data-label="Setting"><strong>Output stays near your setting</strong></td><td data-label="What it does and when to change it">With Render + output: how far the size may move from the game&#x27;s setting. The tightest of this and the two rows above wins, so 130 % needs at least 35 % here.</td><td data-label="Default">Within 35 %</td><td data-label="Other choices">Within 15 %, Within 25 %, Within 50 %, No limit</td></tr>
+<tr id="s-adaptive-dlss-size"><td data-label="Setting"><strong>Adaptive DLSS size</strong></td><td data-label="What it does and when to change it">Lets the mod pick a better top size for DLSS and FSR as the load changes. Off always uses the top of the range.</td><td data-label="Default">On</td><td data-label="Other choices">Off</td></tr></tbody></table></div>
+
+<h3>Output size</h3>
+<p>The output size is the size of the finished picture. The output rows act only with Render + output resolution on. Lowest output size and Highest output size set the limits of the finished picture's size. Output stays near your setting sets how far it may move from your game setting. The tightest of these wins. Above 100 % the picture is sharper and needs more video memory, so if you run short of video memory, lower Highest output size.</p>
+
+<h2>Low VRAM mode</h2>
+<p>A lighter setup for cards with 8 GB or less. It switches to DLSS model J, sets quality to Balanced at most, and keeps dynamic resolution on. While it is on, you can't change those. Turn it off to get your own settings back.</p>
+<ul class="facts"><li>Default: <b>Off</b></li><li>File: <b>low_vram</b> (0 off, 1 on)</li></ul>
+<div class="scroll"><table class="settings"><thead><tr><th>Setting</th><th>What it does and when to change it</th><th>Default</th><th>Other choices</th></tr></thead><tbody>
+<tr id="s-low-vram-mode"><td data-label="Setting"><strong>Low VRAM mode</strong></td><td data-label="What it does and when to change it">A lighter setup for cards with 8 GB or less: DLSS model J, Balanced quality at most and dynamic resolution on. While it&#x27;s on you can&#x27;t change those. Off gives your own settings back.</td><td data-label="Default">Off</td><td data-label="Other choices">On</td></tr></tbody></table></div>
+
+<h2>Performance and memory</h2>
+<p>These help when the processor is the limit. All are off, so the game runs as normal. Try one at a time.</p>
+<div class="scroll"><table class="settings"><thead><tr><th>Setting</th><th>What it does and when to change it</th><th>Default</th><th>Other choices</th></tr></thead><tbody>
+<tr id="s-game-priority"><td data-label="Setting"><strong>Game priority</strong></td><td data-label="What it does and when to change it">Gives the game more processor time than other programs. May help if you run other things while playing.</td><td data-label="Default">Off</td><td data-label="Other choices">Above normal</td></tr>
+<tr id="s-particle-collision-budget"><td data-label="Setting"><strong>Particle collision budget</strong></td><td data-label="What it does and when to change it">Limits how many particle collisions are checked per frame. Lower is lighter, but in busy fights some sparks and debris pass through things.</td><td data-label="Default">Game</td><td data-label="Other choices">512, 256, 128</td></tr>
+<tr id="s-far-creature-ai-slice"><td data-label="Setting"><strong>Far creature AI slice</strong></td><td data-label="What it does and when to change it">Creatures far away and out of sight think less often. They return to normal as soon as they come close, fight or are grabbed.</td><td data-label="Default">Off</td><td data-label="Other choices">2 frames, 3 frames, 4 frames</td></tr></tbody></table></div>
+<p>Far creatures think less often while they are out of sight. They return to normal as soon as they come close, fight or are grabbed. A lower particle collision budget is lighter, but in busy fights some sparks and debris pass through things.</p>
+
+<footer><a class="prev" href="picture.html">Picture and upscaling</a><a class="next" href="foveated.html">Sharp centre and eye tracking</a></footer></main></div>
+<script src="assets/search.js"></script><script src="assets/site.js"></script></body></html>

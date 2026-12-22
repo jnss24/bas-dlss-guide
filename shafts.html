@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Light shafts | Blade &amp; Sorcery DLSS mod guide</title><link rel="stylesheet" href="assets/site.css"></head><body>
+<header><a class="brand" href="index.html">Blade &amp; Sorcery <b>DLSS mod</b></a><label class="find"><span>Find a setting</span><input id="q" type="search" autocomplete="off"></label><div id="hits" hidden></div></header>
+<div class="wrap"><nav aria-label="Pages"><a href="index.html">Start here</a><a href="picture.html">Picture and upscaling</a><a href="performance.html">Frame rate</a><a href="foveated.html">Sharp centre and eye tracking</a><a href="framegen.html">Frame generation</a><a href="dlss5.html">DLSS 5</a><a href="occlusion.html">Ambient occlusion</a><a href="shafts.html" aria-current="page">Light shafts</a><a href="detail.html">Detail and distance</a><a href="overlay.html">Overlay, voice and keys</a><a href="benchmark.html">Benchmark</a><a href="advanced.html">Advanced and file settings</a></nav><main>
+<h1>Light shafts</h1>
+<p class="lead">Light shafts are beams of sunlight in the air, such as the light that comes through a gap in the trees. This page explains the two kinds, the ready-made styles, and the settings that matter most.</p>
+
+<ul class="facts">
+<li>Starts: <b>Off</b></li>
+<li>Key: <b>Ctrl+Numpad/</b> (Num Lock on)</li>
+<li>Style at start: <b>Clear beams</b></li>
+<li>Cost: <b>medium</b> with Shadow map</li>
+</ul>
+
+<h2>Screen or Shadow map</h2>
+<p>The <b>Light shafts</b> row has three choices: Off, Screen and Shadow map.</p>
+<ul>
+<li><b>Screen</b> is the simple kind. The beams are drawn outward from the sun in your view.</li>
+<li><b>Shadow map</b> is the real kind. Trees and buildings cut the beams. It looks better and costs more.</li>
+</ul>
+
+<figure>
+<div class="duo">
+<div><b>Screen</b><img src="assets/shafts_screen.webp" width="760" height="560" alt="Drawing: the sun at the top left, a pine tree and a house. The beams run straight across the tree and the house."></div>
+<div><b>Shadow map</b><img src="assets/shafts_map.webp" width="760" height="560" alt="The same drawing. The beams stop at the pine tree and at the roof of the house, and the air behind them is dark."></div>
+</div>
+<figcaption>A drawing, not a picture from the game. Screen draws the beams over everything, so they cross the tree and the house. Shadow map stops each beam at the first thing it meets, so the air behind the tree and the house gets no beam.</figcaption>
+</figure>
+
+<p>For strong beams with little haze, pick <b>Shadow map</b>. The <b>Clear beams</b> style is already picked. Most of the rows below only work with Shadow map.</p>
+
+<h2>The styles</h2>
+<p>The <b>Shaft style</b> row holds the ready-made looks. Picking a style sets all the other shaft settings once, to that style's values. After that you can change any of them, and your changes stay until you pick another style.</p>
+<p class="note">The style starts on <b>Clear beams</b>: strong beams, a clear sky and little haze. Picking another style sets the other rows again, so your own changes are replaced.</p>
+
+<ul>
+<li><b>Clear beams</b>: strong beams, a clear sky and little haze. The default.</li>
+<li><b>Natural</b>: the plain look.</li>
+<li><b>Both ways</b>: also shows beams when you look away from the sun. On Screen this style is called Long.</li>
+<li><b>Misty</b>: thickens the air.</li>
+<li><b>Dusty</b>: thickens the air too. On Screen this style is called Strong.</li>
+<li><b>Golden</b>: warms the light of a low sun.</li>
+<li><b>Dark shafts</b>: darkens the shadowed air instead of adding light. On Screen this style is called Faint.</li>
+</ul>
+
+<h2>Settings that matter</h2>
+<ul>
+<li><b>Shaft strength</b> sets how bright the beams are. Clear beams uses 16 and the other styles set 4. The values 8 and 16 are meant for use with Shaft reach. Without it they brighten the far scene too.</li>
+<li><b>Air density</b> sets how thick the air is. Thicker makes stronger beams and more haze. Lower it if the scene looks washed out.</li>
+<li><b>Shaft distance</b> sets how far away the beams are worked out. Going past the game's shadow distance adds nothing.</li>
+<li><b>Glow toward the sun</b> sets how much light gathers when you look toward the sun. 0 is even all round.</li>
+<li><b>Shaft reach</b> makes nearby beams count more than distant ones. Use it with a higher Shaft strength for strong close beams.</li>
+<li><b>Shadow map steps</b> sets how finely each beam is worked out. More is smoother and slower.</li>
+</ul>
+
+<h2>Shimmer, washed-out beams and edges</h2>
+<ul>
+<li><b>Still shaft noise</b> stops the fine grain from moving every frame. Try it if the beams shimmer. A faint fixed pattern may show instead.</li>
+<li><b>Soft brightness limit</b> caps how bright the beams get. Lower it if they wash out to white.</li>
+<li><b>Floor glow fix</b> stops sunlit floors from glowing white. Full is the strongest and works with any setting.</li>
+<li><b>Sharp shaft edges</b> keeps the edges of the beams crisp instead of soft.</li>
+</ul>
+<p><b>Cliffs and buildings in sun shadows</b> lets rocks and buildings cut the beams. It also changes the game's own sun shadows near you. Off gives the game's own look back. <b>Shafts alone</b> shows only the beams, so you can check where they are. Turn it off to play.</p>
+
+<h2>All the settings</h2>
+<p>Here is the full list for this page.</p>
+<div class="scroll"><table class="settings"><thead><tr><th>Setting</th><th>What it does and when to change it</th><th>Default</th><th>Other choices</th></tr></thead><tbody>
+<tr id="s-light-shafts"><td data-label="Setting"><strong>Light shafts</strong></td><td data-label="What it does and when to change it">The main switch. Shadow map looks better and costs more. Key Ctrl+Numpad/.</td><td data-label="Default">Off</td><td data-label="Other choices">Screen, Shadow map</td></tr>
+<tr id="s-shaft-strength"><td data-label="Setting"><strong>Shaft strength</strong></td><td data-label="What it does and when to change it">How bright the beams are. 16 suits Clear beams; the other styles set 4. 8 and 16 are meant for use with Shaft reach; without it they brighten the far scene too.</td><td data-label="Default">16</td><td data-label="Other choices">0.5, 1, 2, 4, 8</td></tr>
+<tr id="s-shaft-style"><td data-label="Setting"><strong>Shaft style</strong></td><td data-label="What it does and when to change it">Ready-made looks. Natural is plain. Both ways also shows beams away from the sun. Clear beams has strong beams, a clear sky and little haze. Misty and Dusty thicken the air. Golden warms a low sun. Dark shafts darkens the shadowed air instead. Where a name has two parts, the first is for Screen and the second for Shadow map.</td><td data-label="Default">Clear beams</td><td data-label="Other choices">Natural, Long / both ways, Misty, Strong / dusty, Golden, Faint / dark shafts</td></tr>
+<tr id="s-shadow-map-steps"><td data-label="Setting"><strong>Shadow map steps</strong></td><td data-label="What it does and when to change it">How finely each beam is worked out. More is smoother and slower.</td><td data-label="Default">32</td><td data-label="Other choices">8, 12, 16, 24</td></tr>
+<tr id="s-air-density"><td data-label="Setting"><strong>Air density</strong></td><td data-label="What it does and when to change it">How thick the air is. Thicker makes stronger beams and more haze. Lower it if the scene looks washed out.</td><td data-label="Default">0.0005</td><td data-label="Other choices">0.0001, 0.0002, 0.0003, 0.001, 0.002, 0.004, 0.008</td></tr>
+<tr id="s-shaft-distance"><td data-label="Setting"><strong>Shaft distance</strong></td><td data-label="What it does and when to change it">How far away beams are worked out. Going past the game&#x27;s shadow distance adds nothing.</td><td data-label="Default">60 m</td><td data-label="Other choices">20 m, 40 m, 100 m, 150 m</td></tr>
+<tr id="s-glow-toward-the-sun"><td data-label="Setting"><strong>Glow toward the sun</strong></td><td data-label="What it does and when to change it">How much the light gathers when you look toward the sun. 0 is even all round. Below 0 it gathers on the opposite side.</td><td data-label="Default">0.6</td><td data-label="Other choices">-0.6, -0.3, 0, 0.3, 0.45, 0.75, 0.9</td></tr>
+<tr id="s-shafts-away-from-the-sun"><td data-label="Setting"><strong>Shafts away from the sun</strong></td><td data-label="What it does and when to change it">Makes beams visible with the sun behind you. Raise it if you only see them near the sun.</td><td data-label="Default">0.4</td><td data-label="Other choices">0, 0.2, 0.6</td></tr>
+<tr id="s-shadow-darkening"><td data-label="Setting"><strong>Shadow darkening</strong></td><td data-label="What it does and when to change it">0 adds light. 1 darkens the shadowed air instead.</td><td data-label="Default">0</td><td data-label="Other choices">0.5, 1</td></tr>
+<tr id="s-mist-height"><td data-label="Setting"><strong>Mist height</strong></td><td data-label="What it does and when to change it">Keeps the thick air near the ground, thinning out over this height. Even is the same everywhere.</td><td data-label="Default">10 m</td><td data-label="Other choices">Even, 5 m, 20 m, 50 m</td></tr>
+<tr id="s-mist-base"><td data-label="Setting"><strong>Mist base</strong></td><td data-label="What it does and when to change it">Moves that layer up or down, measured from your eyes. Needs Mist height.</td><td data-label="Default">0 m</td><td data-label="Other choices">-10 m, -5 m, 5 m, 10 m</td></tr>
+<tr id="s-dust"><td data-label="Setting"><strong>Dust</strong></td><td data-label="What it does and when to change it">Adds drifting patches to the air.</td><td data-label="Default">0</td><td data-label="Other choices">0.3, 0.6, 0.9</td></tr>
+<tr id="s-dust-size"><td data-label="Setting"><strong>Dust size</strong></td><td data-label="What it does and when to change it">How large the patches are. Needs Dust.</td><td data-label="Default">1 m</td><td data-label="Other choices">2 m, 4 m, 8 m</td></tr>
+<tr id="s-dust-wind"><td data-label="Setting"><strong>Dust wind</strong></td><td data-label="What it does and when to change it">How fast they drift, in metres per second. Needs Dust.</td><td data-label="Default">0</td><td data-label="Other choices">0.5, 1, 2, 4</td></tr>
+<tr id="s-low-sun-warmth"><td data-label="Setting"><strong>Low sun warmth</strong></td><td data-label="What it does and when to change it">Adds orange to the beams at sunrise and sunset.</td><td data-label="Default">0</td><td data-label="Other choices">0.4, 0.8</td></tr>
+<tr id="s-haze"><td data-label="Setting"><strong>Haze</strong></td><td data-label="What it does and when to change it">Turns distant beams blue-grey and brighter, like hazy air.</td><td data-label="Default">0</td><td data-label="Other choices">0.3, 0.6</td></tr>
+<tr id="s-cliffs-and-buildings-in-sun-shadows"><td data-label="Setting"><strong>Cliffs and buildings in sun shadows</strong></td><td data-label="What it does and when to change it">Lets rocks and buildings cut the beams. It also changes the game&#x27;s own sun shadows near you. Off gives the game&#x27;s back.</td><td data-label="Default">On</td><td data-label="Other choices">Off</td></tr>
+<tr id="s-even-glow"><td data-label="Setting"><strong>Even glow</strong></td><td data-label="What it does and when to change it">Removes the flat glow between the beams. 0 keeps it, 1 leaves only the beams.</td><td data-label="Default">1</td><td data-label="Other choices">0, 0.5, 0.75</td></tr>
+<tr id="s-beam-contrast"><td data-label="Setting"><strong>Beam contrast</strong></td><td data-label="What it does and when to change it">How much beams stand out from the air around them. Needs Even glow above 0.</td><td data-label="Default">1</td><td data-label="Other choices">1.5, 2, 3</td></tr>
+<tr id="s-floor-glow-fix"><td data-label="Setting"><strong>Floor glow fix</strong></td><td data-label="What it does and when to change it">Stops sunlit floors from glowing white. Full is the strongest and works with any setting. Veil cap needs Even glow above 0.</td><td data-label="Default">Full</td><td data-label="Other choices">Off, Veil cap</td></tr>
+<tr id="s-fade-beside-the-sun"><td data-label="Setting"><strong>Fade beside the sun</strong></td><td data-label="What it does and when to change it">Softens the glare when you look straight at the sun or straight away from it. 0 is no fade.</td><td data-label="Default">0.4</td><td data-label="Other choices">0, 0.2, 0.6, 0.8</td></tr>
+<tr id="s-fade-width-beside-the-sun"><td data-label="Setting"><strong>Fade width beside the sun</strong></td><td data-label="What it does and when to change it">How narrow that fade is. Higher is narrower.</td><td data-label="Default">2</td><td data-label="Other choices">1, 4, 8, 16</td></tr>
+<tr id="s-fade-with-the-sun-behind"><td data-label="Setting"><strong>Fade with the sun behind</strong></td><td data-label="What it does and when to change it">Whether the fade also applies with the sun behind you. Set it to 0 for stronger beams on that side.</td><td data-label="Default">0</td><td data-label="Other choices">0.5, 1</td></tr>
+<tr id="s-sky-clear"><td data-label="Setting"><strong>Sky clear</strong></td><td data-label="What it does and when to change it">How much of the shafts stays over the sky. 0 % gives a clear sky. 100 % keeps all of it.</td><td data-label="Default">0 %</td><td data-label="Other choices">15 %, 50 %, 100 %</td></tr>
+<tr id="s-clear-distance"><td data-label="Setting"><strong>Clear distance</strong></td><td data-label="What it does and when to change it">Where distant scenery fades to that clear look, so far cliffs don&#x27;t turn hazy.</td><td data-label="Default">100 m</td><td data-label="Other choices">20 m, 30 m, 40 m, 60 m</td></tr>
+<tr id="s-shaft-reach"><td data-label="Setting"><strong>Shaft reach</strong></td><td data-label="What it does and when to change it">Makes nearby beams count more than distant ones. Use it with a higher strength for strong close beams and a clear distance.</td><td data-label="Default">20 m</td><td data-label="Other choices">Off, 5 m, 10 m, 40 m</td></tr>
+<tr id="s-ground-haze"><td data-label="Setting"><strong>Ground haze</strong></td><td data-label="What it does and when to change it">A thin haze close to the ground. Set it to 0 % for none.</td><td data-label="Default">0 %</td><td data-label="Other choices">25 %, 50 %, 100 %</td></tr>
+<tr id="s-sharp-shaft-edges"><td data-label="Setting"><strong>Sharp shaft edges</strong></td><td data-label="What it does and when to change it">Keeps the edges of the beams crisp instead of soft.</td><td data-label="Default">Sharp</td><td data-label="Other choices">Off, Half</td></tr>
+<tr id="s-thin-beam-detail"><td data-label="Setting"><strong>Thin beam detail</strong></td><td data-label="What it does and when to change it">Draws thin beams more sharply. Near steps needs Shaft reach. The second choice also cleans the beam edges for a small cost.</td><td data-label="Default">Off</td><td data-label="Other choices">Near steps, Near steps + edges</td></tr>
+<tr id="s-still-shaft-noise"><td data-label="Setting"><strong>Still shaft noise</strong></td><td data-label="What it does and when to change it">Stops the fine grain from moving every frame. Try it if beams shimmer. A faint fixed pattern may show instead.</td><td data-label="Default">Off</td><td data-label="Other choices">On</td></tr>
+<tr id="s-soft-brightness-limit"><td data-label="Setting"><strong>Soft brightness limit</strong></td><td data-label="What it does and when to change it">Caps how bright beams get. Lower it if they wash out to white.</td><td data-label="Default">Off</td><td data-label="Other choices">25 %, 50 %, 75 %, 100 %</td></tr>
+<tr id="s-shafts-alone"><td data-label="Setting"><strong>Shafts alone</strong></td><td data-label="What it does and when to change it">Shows only the beams, for checking where they are. Turn it off to play.</td><td data-label="Default">Off</td><td data-label="Other choices">On</td></tr></tbody></table></div>
+
+<footer><a class="prev" href="occlusion.html">Ambient occlusion</a><a class="next" href="detail.html">Detail and distance</a></footer></main></div>
+<script src="assets/search.js"></script><script src="assets/site.js"></script></body></html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Frame generation | Blade &amp; Sorcery DLSS mod guide</title><link rel="stylesheet" href="assets/site.css"></head><body>
+<header><a class="brand" href="index.html">Blade &amp; Sorcery <b>DLSS mod</b></a><label class="find"><span>Find a setting</span><input id="q" type="search" autocomplete="off"></label><div id="hits" hidden></div></header>
+<div class="wrap"><nav aria-label="Pages"><a href="index.html">Start here</a><a href="picture.html">Picture and upscaling</a><a href="performance.html">Frame rate</a><a href="foveated.html">Sharp centre and eye tracking</a><a href="framegen.html" aria-current="page">Frame generation</a><a href="dlss5.html">DLSS 5</a><a href="occlusion.html">Ambient occlusion</a><a href="shafts.html">Light shafts</a><a href="detail.html">Detail and distance</a><a href="overlay.html">Overlay, voice and keys</a><a href="benchmark.html">Benchmark</a><a href="advanced.html">Advanced and file settings</a></nav><main>
+<h1>Frame generation</h1>
+<p class="lead">Extra pictures between the real ones, for when the game can't reach your headset's rate by itself.</p>
+
+<h2>Frame generation</h2>
+<p>The game draws every 2nd or 3rd picture, and the mod makes the ones in between. At 2x the game draws half the pictures. At 3x it draws a third. 2x looks better. 3x is for very heavy scenes. Only 2x and 3x are offered.</p>
+
+<figure>
+<svg viewBox="0 0 640 260" role="img" aria-label="Timeline. The game draws every second picture: real 1, real 2 and real 3. The headset shows real 1, then a made picture, then real 2, then a made picture, then real 3. A marker moves along the headset row.">
+<style>
+@keyframes framegen-step{0%,19.9%{transform:translate(0,0)}20%,39.9%{transform:translate(96px,0)}40%,59.9%{transform:translate(192px,0)}60%,79.9%{transform:translate(288px,0)}80%,100%{transform:translate(384px,0)}}
+.framegen-marker{animation:framegen-step 10s linear infinite}
+</style>
+<text x="12" y="72" font-size="16" style="fill:var(--ink)">Game draws</text>
+<text x="12" y="184" font-size="16" style="fill:var(--ink)">Headset shows</text>
+<rect x="156" y="40" width="84" height="54" rx="6" style="fill:var(--panel);stroke:var(--ink)" stroke-width="2"/>
+<text x="198" y="73" text-anchor="middle" font-size="16" style="fill:var(--ink)">Real 1</text>
+<rect x="348" y="40" width="84" height="54" rx="6" style="fill:var(--panel);stroke:var(--ink)" stroke-width="2"/>
+<text x="390" y="73" text-anchor="middle" font-size="16" style="fill:var(--ink)">Real 2</text>
+<rect x="540" y="40" width="84" height="54" rx="6" style="fill:var(--panel);stroke:var(--ink)" stroke-width="2"/>
+<text x="582" y="73" text-anchor="middle" font-size="16" style="fill:var(--ink)">Real 3</text>
+<rect x="156" y="150" width="84" height="54" rx="6" style="fill:var(--panel);stroke:var(--ink)" stroke-width="2"/>
+<text x="198" y="183" text-anchor="middle" font-size="16" style="fill:var(--ink)">Real 1</text>
+<rect x="252" y="150" width="84" height="54" rx="6" style="fill:var(--note);stroke:var(--soft)" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="294" y="183" text-anchor="middle" font-size="16" style="fill:var(--ink)">Made</text>
+<rect x="348" y="150" width="84" height="54" rx="6" style="fill:var(--panel);stroke:var(--ink)" stroke-width="2"/>
+<text x="390" y="183" text-anchor="middle" font-size="16" style="fill:var(--ink)">Real 2</text>
+<rect x="444" y="150" width="84" height="54" rx="6" style="fill:var(--note);stroke:var(--soft)" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="486" y="183" text-anchor="middle" font-size="16" style="fill:var(--ink)">Made</text>
+<rect x="540" y="150" width="84" height="54" rx="6" style="fill:var(--panel);stroke:var(--ink)" stroke-width="2"/>
+<text x="582" y="183" text-anchor="middle" font-size="16" style="fill:var(--ink)">Real 3</text>
+<path d="M198 214V224H390V214" style="fill:none;stroke:var(--soft)" stroke-width="2"/>
+<text x="294" y="246" text-anchor="middle" font-size="15" style="fill:var(--soft)">Made picture: built from the two real pictures around it</text>
+<rect class="framegen-marker" x="150" y="144" width="96" height="66" rx="8" style="fill:none;stroke:var(--acc)" stroke-width="3"/>
+</svg>
+<figcaption>Solid pictures come from the game. Dashed pictures are made by the mod. The marker moves along the headset row. A made picture needs the real pictures on both sides of it, so what you see is about one game frame behind the game.</figcaption>
+</figure>
+
+<h3>When it looks wrong</h3>
+<ul>
+<li><strong>Fast things close to you</strong> can show some warping at their edges. A hand swinging past is one example.</li>
+<li><strong>Text</strong> can look blurry in made pictures. The info panel and the settings book are the ones to look at.</li>
+<li><strong>Warp on every frame</strong> gives less delay, but a little more shimmer and smearing at the edges.</li>
+</ul>
+
+
+
+<h3>Settings</h3>
+<p>Press F9 to move through Off, 2x and 3x, or use the Frame generation row. It takes effect at once.</p>
+<p>Automatic frame generation turns 2x on by itself when the game can't keep up, and off again when it can. Picking a mode by hand turns it off. The automatic switch is still a trial in this version.</p>
+<p>Hand fix keeps your hands, and what you hold, in the right place in the made pictures. It needs Full tick. Full tick runs the game's hands and physics on the pictures it doesn't draw. Leave both on. With Full tick off you save processor time, but hands feel choppier.</p>
+<p>Emergency prediction moves the last picture forward when a picture is late, instead of showing it twice. Try it if you notice small hitches with frame generation on.</p>
+<p>The test switches for frame generation are on the <a href="advanced.html">Advanced and file settings</a> page. Leave them at their defaults unless you are helping to find a problem.</p>
+
+<h3>What it costs</h3>
+<p>Frame generation saves time, because the game draws fewer pictures. The costs are a little more delay, and the warping on fast things close to you.</p>
+
+<h3>A good first setting</h3>
+<p>Turn on frame generation only if the game can't hold your headset's rate on its own. Then start at 2x, with the other settings at their defaults.</p>
+
+<div class="scroll"><table class="settings"><thead><tr><th>Setting</th><th>What it does and when to change it</th><th>Default</th><th>Other choices</th></tr></thead><tbody>
+<tr id="s-frame-generation"><td data-label="Setting"><strong>Frame generation</strong></td><td data-label="What it does and when to change it">2x: the game draws half the pictures. 3x: a third. 2x looks better, 3x is for very heavy scenes. Takes effect at once. Key F9.</td><td data-label="Default">Off</td><td data-label="Other choices">2x, 3x</td></tr>
+<tr id="s-automatic-frame-generation"><td data-label="Setting"><strong>Automatic frame generation</strong></td><td data-label="What it does and when to change it">Turns 2x on when the game can&#x27;t keep up and off when it can. Choosing a mode by hand switches this off. Key Ctrl+Numpad3.</td><td data-label="Default">Off</td><td data-label="Other choices">On</td></tr>
+<tr id="s-emergency-prediction"><td data-label="Setting"><strong>Emergency prediction</strong></td><td data-label="What it does and when to change it">When a picture is late, moves the last one forward instead of showing it twice. Try it if you notice small hitches with frame generation on. Key Numpad7.</td><td data-label="Default">Off</td><td data-label="Other choices">On</td></tr>
+<tr id="s-hand-fix"><td data-label="Setting"><strong>Hand fix</strong></td><td data-label="What it does and when to change it">Keeps your hands and what you hold in the right place in the made-up pictures. Leave it on. Needs Full tick. Key L.</td><td data-label="Default">On</td><td data-label="Other choices">Off</td></tr>
+<tr id="s-warp-on-every-frame"><td data-label="Setting"><strong>Warp on every frame</strong></td><td data-label="What it does and when to change it">Makes every in-between picture from the newest frame alone. Less delay, but a little more shimmer and smearing at edges.</td><td data-label="Default">Off</td><td data-label="Other choices">On</td></tr>
+<tr id="s-warp-clean-up"><td data-label="Setting"><strong>Warp clean-up</strong></td><td data-label="What it does and when to change it">Cleans the shimmer in pictures made that way. Only used by Emergency prediction and Warp on every frame. The three Learned choices are small trained networks. Key Ctrl+F4.</td><td data-label="Default">History</td><td data-label="Other choices">Off, Smooth vectors, Backward warp, Temporal steady, Residual motion, Learned history, Learned, Learned context</td></tr>
+<tr id="s-learned-fix-guard"><td data-label="Setting"><strong>Learned fix guard</strong></td><td data-label="What it does and when to change it">Limits how much those networks may change a pixel. The default cap prevents green flashes. Leave it. Key Ctrl+Delete.</td><td data-label="Default">Cap 15 / 255</td><td data-label="Other choices">Off, Guard, Offsets only</td></tr>
+<tr id="s-full-tick"><td data-label="Setting"><strong>Full tick</strong></td><td data-label="What it does and when to change it">The game also runs hands and physics on the pictures it doesn&#x27;t draw, so movement stays smooth. Off saves processor time, but hands feel choppier.</td><td data-label="Default">On</td><td data-label="Other choices">Off</td></tr>
+<tr id="s-full-tick-object-motion"><td data-label="Setting"><strong>Full tick object motion</strong></td><td data-label="What it does and when to change it">Keeps moving objects from being drawn slightly late with Full tick on. Leave it on. Key F4.</td><td data-label="Default">On</td><td data-label="Other choices">Off</td></tr>
+<tr id="s-demotion-on-stall"><td data-label="Setting"><strong>Demotion on stall</strong></td><td data-label="What it does and when to change it">After a serious stall, shows the game&#x27;s own pictures for a few seconds. A third stall within a minute turns frame generation off. Try it if it sometimes gets stuck stuttering.</td><td data-label="Default">Off</td><td data-label="Other choices">on</td></tr>
+<tr id="s-prediction-horizon"><td data-label="Setting"><strong>Prediction horizon</strong></td><td data-label="What it does and when to change it">How long predicted pictures wait for the game&#x27;s frame. One real frame has less delay but more pictures may come late.</td><td data-label="Default">As now</td><td data-label="Other choices">One real frame</td></tr></tbody></table></div>
+
+<footer><a class="prev" href="foveated.html">Sharp centre and eye tracking</a><a class="next" href="dlss5.html">DLSS 5</a></footer></main></div>
+<script src="assets/search.js"></script><script src="assets/site.js"></script></body></html>

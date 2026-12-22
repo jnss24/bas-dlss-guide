@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Benchmark | Blade &amp; Sorcery DLSS mod guide</title><link rel="stylesheet" href="assets/site.css"></head><body>
+<header><a class="brand" href="index.html">Blade &amp; Sorcery <b>DLSS mod</b></a><label class="find"><span>Find a setting</span><input id="q" type="search" autocomplete="off"></label><div id="hits" hidden></div></header>
+<div class="wrap"><nav aria-label="Pages"><a href="index.html">Start here</a><a href="picture.html">Picture and upscaling</a><a href="performance.html">Frame rate</a><a href="foveated.html">Sharp centre and eye tracking</a><a href="framegen.html">Frame generation</a><a href="dlss5.html">DLSS 5</a><a href="occlusion.html">Ambient occlusion</a><a href="shafts.html">Light shafts</a><a href="detail.html">Detail and distance</a><a href="overlay.html">Overlay, voice and keys</a><a href="benchmark.html" aria-current="page">Benchmark</a><a href="advanced.html">Advanced and file settings</a></nav><main>
+<h1>Benchmark</h1>
+<p class="lead">How fast DLSS is in Blade &amp; Sorcery, and how much it calms the picture, next to the plain game and the game's own FSR 1.</p>
+
+<p><a href="benchmark-home/index.html"><b>Open the full benchmark</b></a>: all 19 rows, with moving pictures, shimmer maps and screenshots side by side. It is about 70 MB in all; each picture loads when you pick it.</p>
+
+<h2>What was measured</h2>
+<p>The outdoor part of Home, with pines, a birch and ferns moving in the wind. 2352 x 2528 per eye (a Quest 3 at render scale 1.25) on an RTX 5080. Foveated upscaling was on. Dynamic resolution, sharpening, DLSS 5, frame generation, ambient occlusion and light shafts were off.</p>
+<p>Every row is compared with the plain game with MSAA off, because DLSS also runs with MSAA off.</p>
+
+<h2>Results</h2>
+<div class="scroll"><table>
+<thead><tr><th>Setting</th><th>GPU time per frame</th><th>vs no MSAA</th><th>Shimmer</th><th>vs no MSAA</th></tr></thead>
+<tbody>
+<tr><td>Plain game, no MSAA</td><td>1.68 ms</td><td></td><td>4.09</td><td></td></tr>
+<tr><td>Plain game, 8x MSAA</td><td>2.46 ms</td><td>+47 %</td><td>2.70</td><td>-34 %</td></tr>
+<tr><td>Game's FSR 1, Ultra Quality (with 8x MSAA)</td><td>1.86 ms</td><td>+11 %</td><td>2.71</td><td>-34 %</td></tr>
+<tr><td><b>DLSS K, Performance</b></td><td><b>1.62 ms</b></td><td><b>-3 %</b></td><td><b>1.02</b></td><td><b>-75 %</b></td></tr>
+<tr><td>DLSS K, Quality</td><td>2.00 ms</td><td>+19 %</td><td>1.03</td><td>-75 %</td></tr>
+<tr><td>DLSS K, DLAA</td><td>3.06 ms</td><td>+82 %</td><td>1.32</td><td>-68 %</td></tr>
+<tr><td>DLSS L, Performance</td><td>1.79 ms</td><td>+6 %</td><td>1.25</td><td>-69 %</td></tr>
+<tr><td>DLSS M, Performance</td><td>1.63 ms</td><td>-3 %</td><td>1.09</td><td>-73 %</td></tr>
+</tbody></table></div>
+<p><b>Shimmer</b> is how much the picture changes from one frame to the next: crawling and sparkling on leaves and thin edges. Lower is calmer.</p>
+
+<h2>What it means</h2>
+<ul>
+<li><b>DLSS makes the picture much calmer.</b> It shimmers about 75 % less than the plain game without MSAA, and about 60 % less than 8x MSAA or FSR 1.</li>
+<li><b>8x MSAA is expensive.</b> It costs about 0.8 ms and 1.1 GB of video memory here. The mod turns it off while DLSS runs, and that is where most of the speed over the normal game comes from.</li>
+<li><b>DLAA is not a speed setting.</b> It draws at full size, so it costs more than the plain game. The mod starts on it for the best picture, and dynamic resolution lowers the size when a scene gets heavy. For more speed, set <a href="picture.html#s-upscaler-quality">Upscaler quality</a> to Quality or Performance.</li>
+</ul>
+<figure class="compare"><div class="pair"><img src="media/bench_k_perf_shimmer.webp" alt="Map of what flickers in the benchmark view: bright all over without MSAA, mostly dark with DLSS" loading="lazy"><img class="top" src="media/bench_nomsaa_shimmer.webp" alt="" loading="lazy"><span class="l">Plain game, no MSAA</span><span class="r">DLSS K, Performance</span><input type="range" min="0" max="100" value="50" aria-label="Slide between Plain game, no MSAA and DLSS K, Performance"></div><figcaption>Shimmer map: bright means the pixel changes from frame to frame. The plain game without MSAA (left) and DLSS K at Performance (right).</figcaption></figure>
+<figure class="compare"><div class="pair"><img src="media/bench_k_perf.webp" alt="Pine, birch, ferns and rocks in Home" loading="lazy"><img class="top" src="media/bench_nomsaa.webp" alt="" loading="lazy"><span class="l">Plain game, no MSAA</span><span class="r">DLSS K, Performance</span><input type="range" min="0" max="100" value="50" aria-label="Slide between Plain game, no MSAA and DLSS K, Performance"></div><figcaption>The same view as a picture: the middle of the left eye, 768 x 768 pixels.</figcaption></figure>
+
+<h2>How far to trust it</h2>
+<ul>
+<li>It was measured without a headset, in one scene that is light for this card. Other scenes and cards will differ.</li>
+<li>Two runs of the same list differed by up to 11 % in GPU time and 37 % in shimmer on single rows. Small differences between DLSS models mean nothing.</li>
+<li>It measures speed and shimmer, not sharpness. Judge that from the screenshots.</li>
+</ul>
+
+<footer><a class="prev" href="overlay.html">Overlay, voice and keys</a><a class="next" href="advanced.html">Advanced and file settings</a></footer></main></div>
+<script src="assets/search.js"></script><script src="assets/site.js"></script></body></html>

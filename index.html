@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Start here | Blade &amp; Sorcery DLSS mod guide</title><link rel="stylesheet" href="assets/site.css"></head><body>
+<header><a class="brand" href="index.html">Blade &amp; Sorcery <b>DLSS mod</b></a><label class="find"><span>Find a setting</span><input id="q" type="search" autocomplete="off"></label><div id="hits" hidden></div></header>
+<div class="wrap"><nav aria-label="Pages"><a href="index.html" aria-current="page">Start here</a><a href="picture.html">Picture and upscaling</a><a href="performance.html">Frame rate</a><a href="foveated.html">Sharp centre and eye tracking</a><a href="framegen.html">Frame generation</a><a href="dlss5.html">DLSS 5</a><a href="occlusion.html">Ambient occlusion</a><a href="shafts.html">Light shafts</a><a href="detail.html">Detail and distance</a><a href="overlay.html">Overlay, voice and keys</a><a href="benchmark.html">Benchmark</a><a href="advanced.html">Advanced and file settings</a></nav><main>
+<h1>Start here</h1>
+<p class="lead">This guide explains what each setting of the Blade &amp; Sorcery DLSS mod does, what it starts on, and when it's worth changing.</p>
+
+<h2>What the mod does</h2>
+<p>The mod starts at full size for the best picture. When a scene gets heavy, it draws the game smaller and an upscaler rebuilds the full picture. This keeps the frame rate up in VR.</p>
+<ul>
+<li><b>DLSS</b> runs on NVIDIA RTX cards. Radeon RX 9000 cards use AMD's <b>FSR 4</b>, and other DirectX 11 cards use <b>FSR 3.1</b>.</li>
+<li><b>Dynamic resolution</b> changes the picture size by itself, so the headset keeps its frame rate.</li>
+<li><b>Extras</b> such as DLSS 5, frame generation, ambient occlusion and light shafts are off until you turn them on.</li>
+</ul>
+
+<h2>You don't have to change anything</h2>
+<p>The defaults give DLSS at its best quality, with the resolution moving by itself to hold your headset's frame rate. Start with them. When you do change something, change one thing at a time and look at the info panel (Backspace) to see what it costs.</p>
+
+<h2>Using the menu</h2>
+<ul>
+<li>The settings are in the game's options, on the mod's own pages. A change in the menu is saved.</li>
+<li>Keys are for trying things while you play. Most of them last only until you close the game.</li>
+<li>To hide the fine tuning and the Advanced pages, set <b>Menu view (next start)</b> on the Upscaler page to <b>Main settings</b>. It takes effect at the next start.</li>
+<li>Each setting's help text in the menu shows its key, if it has one. Numpad keys need Num Lock on.</li>
+<li>The same settings are in <code>BasDLSS.ini</code>, in the mod folder. Close the game before you change it with Notepad.</li>
+<li>Type a setting's name into <b>Find a setting</b>, at the top of every page.</li>
+</ul>
+
+<h2 id="keys">Keys and F5</h2>
+<p><b>F5</b> turns the whole mod off and on, so you can compare with the plain game at any moment. If something looks wrong, press F5 first.</p>
+<p>The keys to know first: <b>F6</b> upscaler quality, <b>F7</b> upscaler and model, <b>F8</b> dynamic resolution off and on, <b>F9</b> frame generation, and <b>Backspace</b> for the info panel.</p>
+<p class="note">Keys only work while the game window is in front, unless <b>hotkeys_need_focus</b> is 0 in the file. The full list is below.</p>
+<details>
+<summary>All the keys</summary>
+<div class="scroll"><table class="settings"><thead><tr><th>Key</th><th>What it does</th></tr></thead><tbody>
+<tr id="s-f5"><td data-label="Key"><strong>F5</strong></td><td data-label="What it does">The whole mod on or off</td></tr>
+<tr id="s-f6"><td data-label="Key"><strong>F6</strong></td><td data-label="What it does">Upscaler quality</td></tr>
+<tr id="s-f7"><td data-label="Key"><strong>F7</strong></td><td data-label="What it does">Upscaler and model</td></tr>
+<tr id="s-f8"><td data-label="Key"><strong>F8</strong></td><td data-label="What it does">Dynamic resolution off, and back on</td></tr>
+<tr id="s-f9"><td data-label="Key"><strong>F9</strong></td><td data-label="What it does">Frame generation: off, 2x, 3x</td></tr>
+<tr id="s-backspace"><td data-label="Key"><strong>Backspace</strong></td><td data-label="What it does">Info panel</td></tr>
+<tr id="s-numpad"><td data-label="Key"><strong>Numpad</strong>*</td><td data-label="What it does">Extra checks for bug reports</td></tr>
+<tr id="s-left-down-right-up-arrow"><td data-label="Key"><strong>Left, Down, Right, Up arrow</strong></td><td data-label="What it does">Texture boost, Texture pool, Sharp angled textures, Object detail distance</td></tr>
+<tr id="s-q-scroll-lock-end"><td data-label="Key"><strong>Q, Scroll Lock, End</strong></td><td data-label="What it does">Sun shadow detail, Far detail, Full-resolution textures</td></tr>
+<tr id="s-o"><td data-label="Key"><strong>O</strong></td><td data-label="What it does">Ambient occlusion</td></tr>
+<tr id="s-ctrl-numpad"><td data-label="Key"><strong>Ctrl+Numpad/</strong></td><td data-label="What it does">Light shafts: off, Screen, Shadow map</td></tr>
+<tr id="s-ctrl-s"><td data-label="Key"><strong>Ctrl+S</strong></td><td data-label="What it does">Sharpening</td></tr>
+<tr id="s-ctrl-d"><td data-label="Key"><strong>Ctrl+D</strong></td><td data-label="What it does">Dynamic resolution: fast or normal</td></tr>
+<tr id="s-ctrl-home"><td data-label="Key"><strong>Ctrl+Home</strong></td><td data-label="What it does">Object motion</td></tr>
+<tr id="s-ctrl-numpad4-ctrl-numpad5"><td data-label="Key"><strong>Ctrl+Numpad4, Ctrl+Numpad5</strong></td><td data-label="What it does">Shape of the sharp middle, Edge smoothing size</td></tr>
+<tr id="s-ctrl-numpad3"><td data-label="Key"><strong>Ctrl+Numpad3</strong></td><td data-label="What it does">Automatic frame generation</td></tr>
+<tr id="s-l-f4-numpad7"><td data-label="Key"><strong>L, F4, Numpad7</strong></td><td data-label="What it does">Hand fix, Full tick object motion, Emergency prediction</td></tr>
+<tr id="s-ctrl-f4-ctrl-delete"><td data-label="Key"><strong>Ctrl+F4, Ctrl+Delete</strong></td><td data-label="What it does">Warp clean-up, Learned fix guard</td></tr>
+<tr id="s-ctrl-numpad9"><td data-label="Key"><strong>Ctrl+Numpad9</strong></td><td data-label="What it does">DLSS 5 on or off</td></tr>
+<tr id="s-ctrl-f5-ctrl-f6"><td data-label="Key"><strong>Ctrl+F5, Ctrl+F6</strong></td><td data-label="What it does">DLSS 5 intensity up, down</td></tr>
+<tr id="s-ctrl-y-ctrl-a"><td data-label="Key"><strong>Ctrl+Y, Ctrl+A</strong></td><td data-label="What it does">DLSS 5 model, eyes take turns</td></tr>
+<tr id="s-ctrl-1-ctrl-2-ctrl-3"><td data-label="Key"><strong>Ctrl+1, Ctrl+2, Ctrl+3</strong></td><td data-label="What it does">DLSS 5 local tone, structure, character and skin</td></tr>
+<tr id="s-ctrl-4-ctrl-8-ctrl-f8"><td data-label="Key"><strong>Ctrl+4, Ctrl+8, Ctrl+F8</strong></td><td data-label="What it does">DLSS 5 colour follows the game, colour state, colour rules</td></tr>
+<tr id="s-ctrl-5-ctrl-0-ctrl-7"><td data-label="Key"><strong>Ctrl+5, Ctrl+0, Ctrl+7</strong></td><td data-label="What it does">DLSS 5 steady, border blend, warm-up frames</td></tr>
+<tr id="s-ctrl-f7-ctrl-f9"><td data-label="Key"><strong>Ctrl+F7, Ctrl+F9</strong></td><td data-label="What it does">DLSS 5 style, steady exposure</td></tr>
+<tr id="s-ctrl-numpad6-ctrl-numpad7-ctrl-numpad8"><td data-label="Key"><strong>Ctrl+Numpad6, Ctrl+Numpad7, Ctrl+Numpad8</strong></td><td data-label="What it does">DLSS 5 work size, upscale look, passes</td></tr></tbody></table></div>
+</details>
+
+<h2>Where to start</h2>
+<p>Find your problem in the left column. The right column says what to change, with a link to the page that has the setting.</p>
+<div class="scroll"><table>
+<thead><tr><th>What you want</th><th>Try this</th></tr></thead>
+<tbody>
+<tr><td>It stutters or feels slow</td><td>Leave <a href="performance.html#s-dynamic-resolution">Dynamic resolution</a> on. Then lower <a href="performance.html#s-highest-output-size">Highest output size</a> to 100 %. Then set <a href="picture.html#s-upscaler-quality">Upscaler quality</a> to Quality or Balanced.</td></tr>
+<tr><td>It still can't hold the frame rate</td><td>Turn on <a href="framegen.html">Frame generation</a> at 2x.</td></tr>
+<tr><td>The picture is too soft</td><td>Raise <a href="foveated.html">Window size</a>, or raise <a href="performance.html#s-lowest-render-size">Lowest render size</a> if your card has room. Keep <a href="picture.html#s-upscaler-quality">Upscaler quality</a> on DLAA.</td></tr>
+<tr><td>Edges shimmer or look too crisp</td><td>Turn <a href="picture.html#s-upscale-sharpening">Upscale Sharpening</a> off. Keep <a href="detail.html">Texture boost</a> off.</td></tr>
+<tr><td>Your card has 8 GB or less</td><td>Turn on <a href="performance.html#s-low-vram-mode">Low VRAM mode</a>.</td></tr>
+<tr><td>You want deeper shadows in corners</td><td><a href="occlusion.html">Ambient occlusion</a>: Screen-space on any card, Ray-traced on a ray-tracing card.</td></tr>
+<tr><td>You want visible sunbeams</td><td><a href="shafts.html">Light shafts</a> on Shadow map. The Clear beams style is already picked.</td></tr>
+<tr><td>You want the DLSS 5 look</td><td>Get everything else smooth first, then turn on <a href="dlss5.html">DLSS 5 (add-on)</a>.</td></tr>
+<tr><td>Ray-traced shadows cost too much</td><td>Turn off RT AO characters, then RT AO moving props. Then lower <a href="occlusion.html">Ambient occlusion quality</a>.</td></tr>
+<tr><td>Something looks broken</td><td>Press <a href="#keys">F5</a>. If the problem stays, it isn't the mod. If it goes, set the last thing you changed back to its default.</td></tr>
+</tbody>
+</table></div>
+
+<h2>What costs the most</h2>
+<p>These groups are a rough guide. Only the ambient occlusion figure is a measurement; your card will differ. Measured numbers for DLSS are on the <a href="benchmark.html">Benchmark</a> page.</p>
+<ul>
+<li><b>Heavy:</b> <a href="dlss5.html">DLSS 5</a>, two DLSS 5 passes, ray-traced ambient occlusion at High or Extra high.</li>
+<li><b>Medium:</b> screen-space ambient occlusion (about 1 ms per eye on an RTX 5080), Shadow map light shafts, DLSS models L and M, output sizes above 100 %.</li>
+<li><b>Light:</b> sharpening, sharp angled textures, Far detail on High.</li>
+<li><b>Saves time:</b> foveated upscaling (full quality where you look), a smaller render size, frame generation (the game draws fewer pictures), DLSS 5 eyes taking turns.</li>
+<li><b>Uses video memory:</b> full-resolution textures, Texture pool, output sizes above 100 %, DLSS 5.</li>
+</ul>
+
+<h2>The pages</h2>
+<div class="cards"><a href="picture.html"><b>Picture and upscaling</b><span>DLSS and FSR, quality, sharpening, and what each one looks like.</span></a><a href="performance.html"><b>Frame rate</b><span>Dynamic resolution, low video memory and what costs the most.</span></a><a href="foveated.html"><b>Sharp centre and eye tracking</b><span>Full quality where you look, less work at the edges.</span></a><a href="framegen.html"><b>Frame generation</b><span>Extra frames between the real ones, and when to use them.</span></a><a href="dlss5.html"><b>DLSS 5</b><span>The add-on pass, its strength, and how to make it cheaper.</span></a><a href="occlusion.html"><b>Ambient occlusion</b><span>Screen-space and ray-traced shadows in corners and under things.</span></a><a href="shafts.html"><b>Light shafts</b><span>Visible sunbeams, the ready-made styles and how to tune them.</span></a><a href="detail.html"><b>Detail and distance</b><span>Textures, far objects and sun shadows.</span></a><a href="overlay.html"><b>Overlay, voice and keys</b><span>The info panel and every key.</span></a><a href="benchmark.html"><b>Benchmark</b><span>Measured speed and shimmer: the plain game, FSR 1 and DLSS.</span></a><a href="advanced.html"><b>Advanced and file settings</b><span>Test switches and the settings that are only in the file.</span></a></div>
+
+<footer><a class="next" href="picture.html">Picture and upscaling</a></footer></main></div>
+<script src="assets/search.js"></script><script src="assets/site.js"></script></body></html>
