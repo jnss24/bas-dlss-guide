@@ -22,13 +22,13 @@ button{cursor:pointer}button.on{background:#f5b335;color:#111;border-color:#f5b3
 <h1>Blade &amp; Sorcery DLSS mod: benchmark in Home</h1>
 <p>Trees, ferns and grass in the wind, 2352 x 2528 per eye (a Quest 3 at render scale 1.25), RTX 5080, DirectX 11. 22 December 2026.</p>
 <p><b>What was on.</b> Foveated upscaling (DLSS runs in the middle of each eye, the edges use a cheaper filter). Object motion vectors, which DLSS needs. <b>Off:</b> sharpening, dynamic resolution, ambient occlusion, light shafts, DLSS 5, frame generation, the detail settings, the game's own foveated rendering and the overlay.</p>
-<p><b>NATIVE-no_MSAA</b>: the game's own picture with MSAA off and no upscaler. <b>Every "vs no MSAA" column compares with this row</b>, because DLSS also runs with MSAA off. <b>NATIVE-8x_MSAA</b>: the same with the game's 8x MSAA. <b>FSR 1 Ultra Quality</b>: the game's own option (with the 8x MSAA), 77 % of that size. In VR the game gives the headset the smaller picture and the headset enlarges it; it is enlarged the same way here. <b>DLSS</b>: Performance renders 50 %, Quality 67 %, DLAA 100 %, all to the same size as NATIVE.</p>
+<p><b>NATIVE-8x_MSAA</b>: the game's own picture with its 8x MSAA and no upscaler. <b>Every "vs 8x MSAA" column compares with this row.</b> <b>NATIVE-no_MSAA</b>: the same with MSAA off. DLSS also runs with MSAA off. <b>FSR 1 Ultra Quality</b>: the game's own option (with the 8x MSAA), 77 % of that size. In VR the game gives the headset the smaller picture and the headset enlarges it; it is enlarged the same way here. <b>DLSS</b>: Performance renders 50 %, Quality 67 %, DLAA 100 %, all to the same size as NATIVE.</p>
 <p><b>The models.</b> J and K are DLSS 4. L and M are DLSS 4.5, newer and more expensive. "auto" picked K on this card, so the auto and K rows are the same test done twice.</p>
 <p><b>Shimmer</b> is how much the picture changes from one frame to the next: crawling and sparkling on leaves and thin edges. Lower is calmer. It is measured over 16 frames in a row at 90 Hz, in the middle of the view, with a tiny head movement that is the same in every row. Part of it is leaves really moving, so no row can reach 0.</p>
-<p>Click a row to compare it with NATIVE-no_MSAA.</p>
-<div style="overflow-x:auto;max-width:100%"><table id="t"><thead><tr><th>#</th><th>Setting</th><th>Render per eye</th><th>GPU ms</th><th>vs no MSAA</th><th>GPU p90</th>
-<th>VRAM MB</th><th>vs no MSAA</th>
-<th>Shimmer</th><th>vs no MSAA</th></tr></thead><tbody></tbody></table></div>
+<p>Click a row to compare it with NATIVE-8x_MSAA.</p>
+<div style="overflow-x:auto;max-width:100%"><table id="t"><thead><tr><th>#</th><th>Setting</th><th>Render per eye</th><th>GPU ms</th><th>vs 8x MSAA</th><th>GPU p90</th>
+<th>VRAM MB</th><th>vs 8x MSAA</th>
+<th>Shimmer</th><th>vs 8x MSAA</th></tr></thead><tbody></tbody></table></div>
 <h2>Compare</h2>
 <div class="bar">Left of the line: <select id="sl"></select> Right of the line: <select id="sr"></select>
 <button id="sw" title="X">Swap</button>
@@ -43,7 +43,7 @@ button{cursor:pointer}button.on{background:#f5b335;color:#111;border-color:#f5b3
 &middot; Z: zoom 2x &middot; X: swap sides &middot; 1/2/3: footage / shimmer map / screenshot &middot; A: auto (shimmer map and footage take turns after every sweep). Shimmer map: bright = the pixel
 changes from frame to frame while the view is still (flicker, crawling edges). Footage and maps are lined up with the NATIVE burst; screenshots are shown as taken.</p>
 </div><script>
-var W=768,H=768,MM=1,B=1;
+var W=768,H=768,MM=1,B=0;
 var P=[
 {l:'NATIVE-8x_MSAA',kd:'native',nat:1,pct:100.0,rw:2352,rh:2528,ow:2352,oh:2528,g:2.460,g9:2.958,v:6809,b:1,n:16,dx:0,dy:0,bf:90,fl:2.704,f95:8.763,sh:'img/01_NATIVE_L.webp',fr:'img/01_NATIVE_frames.webp',ht:'img/01_NATIVE_shimmer.webp'},
 {l:'NATIVE-no_MSAA',kd:'native',nat:1,pct:100.0,rw:2352,rh:2528,ow:2352,oh:2528,g:1.679,g9:2.185,v:5672,b:1,n:16,dx:0,dy:0,bf:90,fl:4.087,f95:16.179,sh:'img/02_NATIVE-no_MSAA_L.webp',fr:'img/02_NATIVE-no_MSAA_frames.webp',ht:'img/02_NATIVE-no_MSAA_shimmer.webp'},
